@@ -125,9 +125,8 @@ const PrivacyPage = () => (
       <p>
         If you&apos;re featured, the session includes an interview that I record as audio only (no
         video), and I write a feature built around what you tell me. You read the feature before it
-        goes live. It&apos;s published on this website and shared on Instagram. I keep the audio
-        recording{' '}
-        <Placeholder id="P4">where and for how long the interview audio is kept</Placeholder>.
+        goes live. It&apos;s published on this website and shared on Instagram. The audio recording
+        is stored in my Google Workspace account and deleted within a year of the session.
       </p>
 
       <LegalSubheading>Contact form</LegalSubheading>
@@ -159,8 +158,7 @@ const PrivacyPage = () => (
       <p>
         Once you book, I also keep your signed session contract, your payment and invoice records,
         and the messages we send each other by email, text or Instagram. And, of course, the photos
-        from your session. I handle contracts and invoices using{' '}
-        <Placeholder id="P3">any contract, e-signature or invoicing tools used</Placeholder>.
+        from your session. Contracts are sent and signed using OpenSign, an e-signature service.
       </p>
 
       <LegalSubheading>Collected automatically</LegalSubheading>
@@ -303,16 +301,17 @@ const PrivacyPage = () => (
           Projects features and some photos are shared.
         </li>
         <li>
-          <Placeholder id="P3">
-            any contract, e-signature, invoicing or accounting tools
-          </Placeholder>
+          <Term>OpenSign</Term> is used to send and sign session contracts.
+        </li>
+        <li>
+          <Term>Google Workspace</Term> stores Passion Projects interview recordings.
         </li>
       </LegalList>
       <p>
-        Vercel, Resend, Cloudinary and Meta are based in the United States, and Neon stores my
-        database in <Placeholder id="P2">Neon database region</Placeholder>. That means your
-        information may be stored or processed outside Canada, where it&apos;s subject to the laws
-        of that country, and authorities there may be able to access it.
+        Vercel, Neon, Resend, Cloudinary, Meta and Google are based in the United States, and my
+        database is hosted in the western United States. That means your information may be stored
+        or processed outside Canada, where it&apos;s subject to the laws of that country, and
+        authorities there may be able to access it.
       </p>
       <p>
         I may also share information if the law requires it, or to protect the business or
@@ -324,7 +323,10 @@ const PrivacyPage = () => (
       <p>
         Your gallery is kept indefinitely, at my discretion, so you (and I) can go back to it. If
         you&apos;d like your gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
-        How the photos themselves can be used is set out in your session contract. See the{' '}
+        Your session contract also says how I can use your photos. Unless you tell me in writing
+        before your final gallery is delivered that you&apos;d rather I didn&apos;t, I may use
+        photos from your session in my portfolio, on this website, on social media and to promote
+        the business. For more on how the photos can be used, see the{' '}
         <Link href="/terms" className={linkCls}>
           terms of service
         </Link>{' '}
@@ -353,6 +355,9 @@ const PrivacyPage = () => (
         </li>
         <li>
           <Term>Private gallery access logs:</Term> kept for up to 12 months.
+        </li>
+        <li>
+          <Term>Passion Projects interview recordings:</Term> deleted within a year of the session.
         </li>
         <li>
           <Term>Galleries:</Term> kept indefinitely, as described above, unless you ask me to remove
