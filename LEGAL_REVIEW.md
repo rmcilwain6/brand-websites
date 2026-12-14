@@ -13,43 +13,48 @@ Each one renders as an orange `[P#: …]` marker on the page (the `Placeholder` 
 `app/components/legal-page.tsx`, with a `data-placeholder` attribute). To find any that remain:
 `grep -rn "Placeholder id=" apps/evrydayarchive-web/app`.
 
-| ID  | Where                                       | What's needed                                                                                                                                                        |
-| --- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P1  | Both pages, under the title                 | The effective date. Set it to the day the pages go live.                                                                                                             |
-| P2  | Privacy → Who helps me handle it            | The Neon database region (shown in the Neon console). If it's in Canada, change the sentence so it doesn't list Neon with the US providers.                          |
-| P3  | Privacy → What I collect, and the providers | Any tools used for contracts, e-signatures, invoicing or bookkeeping (for example, an e-sign service or accounting software). If none, delete the item and sentence. |
-| P4  | Privacy → Passion Projects application      | Where Passion Projects interview audio is stored (phone, cloud drive, transcription service?) and how long it's kept. Any transcription service is also a provider.  |
-| P5  | Terms → Pricing                             | Whether listed prices include GST, or whether GST is added (or the business isn't registered for GST, in which case say no GST is charged).                          |
-| P6  | Terms → Vouchers                            | When a referral voucher is sent: as soon as the request names the referrer, or only once the referred person's session is confirmed (signed contract and deposit).   |
+| ID  | Where                       | What's needed                                            |
+| --- | --------------------------- | -------------------------------------------------------- |
+| P1  | Both pages, under the title | The effective date. Set it to the day the pages go live. |
+
+### Resolved (Reed's answers, Dec 14, 2026)
+
+| ID  | Answer                                                                                  | How the pages use it                                                                                                                                                                 |
+| --- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P2  | Neon region is AWS us-west-2 (Oregon).                                                  | Privacy lists Neon with the US providers and says the database is in the western United States.                                                                                      |
+| P3  | OpenSign for e-signatures.                                                              | Privacy says contracts are sent and signed with OpenSign, and lists it as a provider. No invoicing or accounting tool was named, so none is listed (see question 1).                 |
+| P4  | Interview audio is kept in Google Workspace for up to a year after the session.         | Privacy describes this in the Passion Projects section, lists Google Workspace as a provider, and adds a retention line.                                                             |
+| P5  | No GST. The business is under the registration threshold.                               | Terms: "I'm not registered for GST at the moment, so no GST is added. If that changes, I'll say so clearly before you book."                                                         |
+| P6  | Referral vouchers are sent once the referred person confirms with a deposit.            | Terms: "I send it once the person they referred confirms their session by paying their deposit."                                                                                     |
+| Q1  | Session agreement shared (usage, copyright, payment, client responsibility, liability). | Terms "Your photos", "Pricing" and "Limits of liability" now summarise the agreement's wording. Privacy "Photos and galleries" covers portfolio and promotional use and the opt-out. |
 
 ## 2. Proposed defaults to confirm
 
 These are written into the pages as if decided. Change the wording if you'd rather do something
 else.
 
-| Topic                                | What the draft says                                                                                                                                                              | Notes                                                                                                                                                               |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client record retention              | Booking details, contracts, invoices and payment records kept six years after the end of the tax year they relate to, then deleted.                                              | Matches CRA's general six-year rule for business records. The brief left this open.                                                                                 |
-| Requests that don't become bookings  | Deleted within two years of last contact.                                                                                                                                        | Nothing in the code deletes old rows. This would be a manual clean-up (or a future admin job).                                                                      |
-| Vouchers and referrals               | Kept with their booking, and at least a year after the voucher is used or expires.                                                                                               | Same: manual for now.                                                                                                                                               |
-| Private gallery access logs (IP, UA) | Kept up to 12 months.                                                                                                                                                            | `GalleryAccessLog` rows are never deleted today. Either clean them up periodically or change the promise.                                                           |
-| Decisions about a person             | Information used to decide something about someone (e.g. whether to feature a Passion Project) kept at least a year.                                                             | Based on PIPA's one-year rule for information used to make a decision. Confirm with your reviewer.                                                                  |
-| Response time for privacy requests   | "Within 30 business days".                                                                                                                                                       | My understanding of PIPA's deadline. Confirm with your reviewer.                                                                                                    |
-| Breach notice                        | "If something goes wrong in a way that puts you at risk, I'll tell you."                                                                                                         | A promise rather than a legal statement. BC PIPA doesn't (as far as I know) have a mandatory breach notice rule like PIPEDA's, so check you're comfortable with it. |
-| Notice of policy changes             | Significant changes emailed in advance, where you have the person's email.                                                                                                       | Drop "by email" if that isn't practical.                                                                                                                            |
-| Voucher value over the session price | "The difference isn't paid out."                                                                                                                                                 | Matches `voucherDiscountCents` in `@repo/core`, which caps the discount at the total.                                                                               |
-| Liability cap                        | Unless the contract says otherwise, liability for a session is limited to what the client paid for it. No liability for indirect losses. Non-waivable consumer rights preserved. | A common, plain approach, but check it against your contract and BC's _Business Practices and Consumer Protection Act_.                                             |
-| Dispute forum                        | Courts of British Columbia, after trying to talk it through.                                                                                                                     |                                                                                                                                                                     |
-| Site content                         | Photos, text, logo and design belong to Evryday Archive Co or the people credited. Don't reuse without asking.                                                                   |                                                                                                                                                                     |
+| Topic                                | What the draft says                                                                                                                                                                                                                                                                                              | Notes                                                                                                                                                                    |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Client record retention              | Booking details, contracts, invoices and payment records kept six years after the end of the tax year they relate to, then deleted.                                                                                                                                                                              | Matches CRA's general six-year rule for business records. The brief left this open.                                                                                      |
+| Requests that don't become bookings  | Deleted within two years of last contact.                                                                                                                                                                                                                                                                        | Nothing in the code deletes old rows. This would be a manual clean-up (or a future admin job).                                                                           |
+| Vouchers and referrals               | Kept with their booking, and at least a year after the voucher is used or expires.                                                                                                                                                                                                                               | Same: manual for now.                                                                                                                                                    |
+| Private gallery access logs (IP, UA) | Kept up to 12 months.                                                                                                                                                                                                                                                                                            | `GalleryAccessLog` rows are never deleted today. Either clean them up periodically or change the promise.                                                                |
+| Decisions about a person             | Information used to decide something about someone (e.g. whether to feature a Passion Project) kept at least a year.                                                                                                                                                                                             | Based on PIPA's one-year rule for information used to make a decision. Confirm with your reviewer.                                                                       |
+| Response time for privacy requests   | "Within 30 business days".                                                                                                                                                                                                                                                                                       | My understanding of PIPA's deadline. Confirm with your reviewer.                                                                                                         |
+| Breach notice                        | "If something goes wrong in a way that puts you at risk, I'll tell you."                                                                                                                                                                                                                                         | A promise rather than a legal statement. BC PIPA doesn't (as far as I know) have a mandatory breach notice rule like PIPEDA's, so check you're comfortable with it.      |
+| Notice of policy changes             | Significant changes emailed in advance, where you have the person's email.                                                                                                                                                                                                                                       | Drop "by email" if that isn't practical.                                                                                                                                 |
+| Voucher value over the session price | "The difference isn't paid out."                                                                                                                                                                                                                                                                                 | Matches `voucherDiscountCents` in `@repo/core`, which caps the discount at the total.                                                                                    |
+| Liability                            | Summarises the session agreement: reasonable care; lost or unusable images limited to a refund of the session fee; not liable for injury, loss or damage, events beyond control, or missed images from late arrival etc. Adds: no liability for indirect losses, and non-waivable consumer rights are preserved. | A blanket exclusion for injury may not be enforceable in BC, especially where negligence is involved. Ask your reviewer about this, in both the terms and the agreement. |
+| Dispute forum                        | Courts of British Columbia, after trying to talk it through.                                                                                                                                                                                                                                                     |                                                                                                                                                                          |
+| Site content                         | Photos, text, logo and design belong to Evryday Archive Co or the people credited. Don't reuse without asking.                                                                                                                                                                                                   |                                                                                                                                                                          |
 
 ## 3. Open questions
 
-1. **Photo copyright and portfolio use.** Existing copy only says the contract covers "usage of the
-   images" and that the final gallery is "yours. Download, print, share, keep." The terms stay at
-   that level. Please confirm what the contract says about who owns copyright, what licence the
-   client gets (personal use? commercial for In Practice?), and whether you can use session photos
-   in your portfolio, on Instagram or in ads, and whether clients can opt out. If you want these
-   in the terms, they should match the contract word for word in substance.
+1. **Other service providers.** Confirm whether `reed@evrydayarchive.co` runs on Google Workspace.
+   If it does, Google also handles your email, contracts and client messages, so the policy's
+   Google Workspace line should say more than "interview recordings". Also confirm where OpenSign
+   stores signed documents (their cloud, or a self-hosted instance), and whether you use any
+   invoicing or accounting software.
 2. **Children in photos.** Family sessions will include children. Do you want a line saying a
    parent or guardian books and consents for them, and how a parent can ask for a child's photo to
    be taken down from the site or Instagram?
@@ -70,11 +75,18 @@ else.
    notes the acknowledgement is a placeholder "until the contract's feature section is written".
    The terms say feature details are in the contract. Make sure that section exists before
    launch, and that the privacy policy's description of the audio and written feature matches it.
-6. **Cancellation wording.** The terms repeat the FAQ (full deposit refund or reschedule more than
-   48 hours out; deposit kept within 48 hours) and defer to the contract. Confirm the contract says
-   the same thing. Also confirm whether the 48-hour rule applies to the balance or only the
-   deposit, and what happens if _you_ have to cancel (illness, emergency). The terms say this is
-   covered by the contract.
+6. **The session agreement is missing things the site and terms rely on.** The sample agreement
+   has no deposit clause, no cancellation or rescheduling clause, and no Passion Projects feature
+   section. But the FAQ, Process page and these terms say a session is confirmed by a signed
+   agreement _and_ a 50% deposit, and they state a 48-hour cancellation policy. The terms now state
+   the cancellation policy themselves (taken from the FAQ) rather than saying "covered by your
+   contract". Consider adding to the agreement:
+   - the deposit amount, and that the date is only held once the deposit is paid;
+   - the cancellation, rescheduling and weather policy, and what happens if _you_ have to cancel
+     (illness, emergency);
+   - a line saying the website terms also apply where the agreement is silent (the terms already
+     say the agreement wins in a conflict);
+   - for Passion Projects, the audio interview and written feature.
 7. **Payment methods.** The terms list e-transfer, cash and cheque, from the FAQ. Update if you
    now take cards or use a payment processor (which would also be a new service provider for the
    privacy policy).
@@ -83,6 +95,14 @@ else.
    one for the privacy contact.
 9. **Instagram DMs.** The process page says people can reach out by Instagram DM. The privacy
    policy mentions messages on Instagram in general terms. Confirm you're happy with that.
+10. **"It's yours" on the Process page.** Step 05 says the final gallery is "yours. Download,
+    print, share, keep." The agreement says you keep copyright and the client gets a licence that
+    rules out selling or editing beyond basic cropping. The terms follow the agreement. Consider
+    softening the Process copy so it doesn't read as a transfer of ownership.
+11. **Licence wording.** The terms say the client "can't pass the licence on to someone else",
+    which is my plain-language version of "non-transferable". The agreement also lets clients use
+    photos commercially when that's "directly related to the stated purpose of the session".
+    Confirm both read the way you intend.
 
 ## 4. Things the audit found that may need a code change
 
