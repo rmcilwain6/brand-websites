@@ -108,13 +108,14 @@ const TermsPage = () => (
           due after the shoot, before your final images are delivered.
         </li>
         <li>
-          <Term>Cancelling and rescheduling</Term> are covered by your contract. As the{' '}
+          <Term>Cancelling and rescheduling.</Term> If you cancel more than 48 hours before your
+          session, you get a full refund of your deposit, or you can put it towards a new date. If
+          you cancel within 48 hours, the deposit is kept. If the weather doesn&apos;t cooperate, we
+          can reschedule with no penalty (see the{' '}
           <Link href="/faq" className={linkCls}>
             FAQ
-          </Link>{' '}
-          explains, cancelling more than 48 hours before your session means a full refund of your
-          deposit, or you can put it towards a new date. Cancelling within 48 hours means the
-          deposit is kept.
+          </Link>
+          ).
         </li>
         <li>
           <Term>Accurate details.</Term> Please give accurate contact and session details, so I can
@@ -146,10 +147,14 @@ const TermsPage = () => (
       <p>
         No hidden fees. Anything that could change the price, such as travel outside the areas I
         regularly work in or extra images you choose to add after your preview gallery, is agreed
-        with you before you pay for it. Prices are in Canadian dollars and{' '}
-        <Placeholder id="P5">whether prices include or exclude GST</Placeholder>.
+        with you before you pay for it. Prices are in Canadian dollars. I&apos;m not registered for
+        GST at the moment, so no GST is added. If that changes, I&apos;ll say so clearly before you
+        book.
       </p>
-      <p>Payment is by e-transfer, cash or cheque, as set out in your contract.</p>
+      <p>
+        Payment is by e-transfer, cash or cheque. Extra images bought after your gallery is
+        delivered may be invoiced separately.
+      </p>
     </LegalSection>
 
     <LegalSection id="vouchers" title="Vouchers">
@@ -178,11 +183,8 @@ const TermsPage = () => (
         </li>
         <li>
           <Term>Referral vouchers</Term> are issued to the person named as the referrer on a booking
-          request, and sent to them{' '}
-          <Placeholder id="P6">
-            when a referral voucher is sent: on the request, or once the referred session is booked
-          </Placeholder>
-          .
+          request. I send it once the person they referred confirms their session by paying their
+          deposit.
         </li>
       </LegalList>
       <LegalSubheading>How to redeem a voucher</LegalSubheading>
@@ -194,11 +196,27 @@ const TermsPage = () => (
     </LegalSection>
 
     <LegalSection id="photos" title="Your photos">
-      <p>
-        How you and I can each use the photos from your session is set out in your contract. Once
-        your final gallery is delivered, you can download, print, share and keep your photos as your
-        contract allows.
-      </p>
+      <p>Your contract sets out exactly how the photos from your session can be used. In short:</p>
+      <LegalList>
+        <li>
+          <Term>I keep the copyright</Term> to all the images I create.
+        </li>
+        <li>
+          <Term>You get a licence to use your delivered photos</Term> for personal use, like
+          sharing, printing and keeping them, and for professional or commercial use directly
+          related to the purpose of your session. The licence isn&apos;t exclusive, and you
+          can&apos;t pass it on to someone else.
+        </li>
+        <li>
+          <Term>Please ask first</Term> before selling the photos, editing them beyond basic
+          cropping, or using them for anything unlawful or defamatory.
+        </li>
+        <li>
+          <Term>I may share photos from your session</Term> in my portfolio, on this website, on
+          social media and to promote the business, unless you tell me in writing before your final
+          gallery is delivered that you&apos;d rather I didn&apos;t.
+        </li>
+      </LegalList>
       <p>
         You can ask me to take down your gallery at any time. See the{' '}
         <Link href="/privacy#photos" className={linkCls}>
@@ -238,9 +256,17 @@ const TermsPage = () => (
           of errors.
         </li>
         <li>
-          For a session, what happens if I can&apos;t deliver (for example, because of illness, an
-          emergency or equipment failure) is covered by your contract. Unless your contract says
-          otherwise, the most I&apos;m responsible for is the amount you paid me for that session.
+          I take reasonable care during every session. If images are lost or unusable because of a
+          technical failure, the most I&apos;m responsible for is a refund of your session fee.
+        </li>
+        <li>
+          I&apos;m not responsible for injury, loss or damage during a session, or for things
+          outside my control, such as weather, equipment failure or other people getting in the way.
+        </li>
+        <li>
+          I&apos;m not responsible for missed images caused by late arrival, uncooperative
+          participants, restricted access to a location, or conditions beyond reasonable control.
+          Getting permission to shoot at a private location is up to you.
         </li>
         <li>
           I&apos;m not responsible for indirect losses, such as lost profits or missed
