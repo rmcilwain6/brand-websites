@@ -158,7 +158,9 @@ const PrivacyPage = () => (
       <p>
         Once you book, I also keep your signed session contract, your payment and invoice records,
         and the messages we send each other by email, text or Instagram. And, of course, the photos
-        from your session. Contracts are sent and signed using OpenSign, an e-signature service.
+        from your session. Contracts are sent and signed using OpenSign, an e-signature service. I
+        prepare invoices and keep my business records myself, without invoicing or accounting
+        software.
       </p>
 
       <LegalSubheading>Collected automatically</LegalSubheading>
@@ -304,14 +306,17 @@ const PrivacyPage = () => (
           <Term>OpenSign</Term> is used to send and sign session contracts.
         </li>
         <li>
-          <Term>Google Workspace</Term> stores Passion Projects interview recordings.
+          <Term>Google Workspace</Term> runs my business email ({CONTACT_EMAIL}), so it handles the
+          emails we send each other and anything attached to them. It also stores Passion Projects
+          interview recordings.
         </li>
       </LegalList>
       <p>
         Vercel, Neon, Resend, Cloudinary, Meta and Google are based in the United States, and my
-        database is hosted in the western United States. That means your information may be stored
-        or processed outside Canada, where it&apos;s subject to the laws of that country, and
-        authorities there may be able to access it.
+        database is hosted in the western United States. OpenSign doesn&apos;t say where it stores
+        signed documents, so contracts may also be stored outside Canada. That means your
+        information may be stored or processed outside Canada, where it&apos;s subject to the laws
+        of the country it&apos;s in, and authorities there may be able to access it.
       </p>
       <p>
         I may also share information if the law requires it, or to protect the business or
