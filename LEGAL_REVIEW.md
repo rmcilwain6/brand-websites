@@ -50,11 +50,18 @@ else.
 
 ## 3. Open questions
 
-1. **Other service providers.** Confirm whether `reed@evrydayarchive.co` runs on Google Workspace.
-   If it does, Google also handles your email, contracts and client messages, so the policy's
-   Google Workspace line should say more than "interview recordings". Also confirm where OpenSign
-   stores signed documents (their cloud, or a self-hosted instance), and whether you use any
-   invoicing or accounting software.
+1. **Where invoices and records live.** Reed confirmed (Dec 14) that email is on Google Workspace
+   and that invoices and income and expense records are made by hand, with no invoicing or
+   accounting software. The policy now says Google Workspace runs email and stores interview
+   recordings. If invoices, contracts or your records are also kept in Google Drive or Sheets, or
+   on paper, that's covered by "Google Workspace" or needs no provider listed, but you may want to
+   say so. **OpenSign:** run by Qik Innovations Private Limited. Its
+   [privacy policy](https://www.opensignlabs.com/privacy-policy) doesn't say where signed
+   documents are stored, which cloud host it uses, how long documents are kept, or where the
+   company is based. It mentions `app.opensignlabs.com` and `eu-app.opensignlabs.com`. The policy
+   says contracts "may also be stored outside Canada". To be specific, ask OpenSign where your
+   account's documents are hosted, or consider downloading signed contracts and deleting them from
+   OpenSign.
 2. **Children in photos.** Family sessions will include children. Do you want a line saying a
    parent or guardian books and consents for them, and how a parent can ask for a child's photo to
    be taken down from the site or Instagram?
