@@ -1,26 +1,23 @@
 # Legal review: privacy policy and terms of service
 
 > **These are drafts.** The `/privacy` and `/terms` pages were written from an audit of the
-> code, not by a lawyer. Have someone qualified in BC privacy and consumer law review them
-> before they're treated as final, and don't deploy them until every placeholder below is
-> resolved.
+> code, not by a lawyer, and they aren't legal advice. For now Reed is reviewing them himself
+> (Dec 15, 2026). If the business grows or a dispute comes up, a review by someone qualified in BC
+> privacy and consumer law is still worth getting. **Target go-live: January 1, 2027.**
 
 Pages: `apps/evrydayarchive-web/app/privacy/page.tsx`, `apps/evrydayarchive-web/app/terms/page.tsx`.
 
 ## 1. Placeholders in the page text
 
-Each one renders as an orange `[P#: …]` marker on the page (the `Placeholder` component in
-`app/components/legal-page.tsx`, with a `data-placeholder` attribute). To find any that remain:
+None left. Placeholders render as an orange `[P#: …]` marker (the `Placeholder` component in
+`app/components/legal-page.tsx`). To check none have come back:
 `grep -rn "Placeholder id=" apps/evrydayarchive-web/app`.
-
-| ID  | Where                       | What's needed                                            |
-| --- | --------------------------- | -------------------------------------------------------- |
-| P1  | Both pages, under the title | The effective date. Set it to the day the pages go live. |
 
 ### Resolved (Reed's answers, Dec 14, 2026)
 
 | ID  | Answer                                                                                  | How the pages use it                                                                                                                                                                 |
 | --- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| P1  | Effective date: January 1, 2027.                                                        | Shown under the title on both pages.                                                                                                                                                 |
 | P2  | Neon region is AWS us-west-2 (Oregon).                                                  | Privacy lists Neon with the US providers and says the database is in the western United States.                                                                                      |
 | P3  | OpenSign for e-signatures.                                                              | Privacy says contracts are sent and signed with OpenSign, and lists it as a provider. No invoicing or accounting tool was named, so none is listed (see question 1).                 |
 | P4  | Interview audio is kept in Google Workspace for up to a year after the session.         | Privacy describes this in the Passion Projects section, lists Google Workspace as a provider, and adds a retention line.                                                             |
@@ -50,66 +47,52 @@ else.
 
 ## 3. Open questions
 
-1. **Where invoices and records live.** Reed confirmed (Dec 14) that email is on Google Workspace
-   and that invoices and income and expense records are made by hand, with no invoicing or
-   accounting software. The policy now says Google Workspace runs email and stores interview
-   recordings. If invoices, contracts or your records are also kept in Google Drive or Sheets, or
-   on paper, that's covered by "Google Workspace" or needs no provider listed, but you may want to
-   say so. **OpenSign:** run by Qik Innovations Private Limited. Its
-   [privacy policy](https://www.opensignlabs.com/privacy-policy) doesn't say where signed
-   documents are stored, which cloud host it uses, how long documents are kept, or where the
-   company is based. It mentions `app.opensignlabs.com` and `eu-app.opensignlabs.com`. The policy
-   says contracts "may also be stored outside Canada". To be specific, ask OpenSign where your
-   account's documents are hosted, or consider downloading signed contracts and deleting them from
+### Still open
+
+1. **Children and other people at events.** Reed's position (Dec 15): anyone can ask for a photo
+   to be taken down for any reason, and a parent's request about a child under 18 is always
+   honoured. The privacy policy now says this, in a new "If you're in a photo but didn't book the
+   session" section under Photos and galleries. The harder question is the legal basis for
+   photographing guests, including children, at an event where only the client signed. Those
+   photos also stay in the client's gallery and on Reed's drives. Things to think about:
+   - Add a line to event and wedding contracts saying the client will let guests know a
+     photographer is there, and will pass on any guest's wish not to be photographed.
+   - Keep the current practice of not posting photos publicly when permission wasn't clear (as with
+     the Science Centre work). Consider asking a parent before featuring an identifiable child in
+     portfolio or promotion.
+2. **Passion Projects contract section.** No Passion Projects contract has been sent yet. Write the
+   feature section (audio interview, written feature, review before publishing, where it's shared)
+   before the first one goes out. Then update `CAMPAIGN.copy` in `packages/core/src/campaigns.ts`
+   and bump `ackVersion` if the acknowledgement wording changes. Check that the privacy policy's
+   description still matches.
+3. **Standard session agreement.** The sample agreement was a variant with the deposit and
+   cancellation clauses taken out, because the job had already started. Reed has a few variants.
+   Before go-live, compare the terms against the standard version: the 50% deposit, the 48-hour
+   cancellation and weather rules, and what happens if Reed has to cancel. The terms currently state
+   the cancellation policy themselves, taken from the FAQ. Also consider adding a line saying the
+   website terms apply where the agreement says nothing.
+4. **"It's yours" on the Process page.** Reed agrees this is worth softening, as part of a wider
+   pass on site copy written 9 to 12 months ago. It isn't changed in this PR. Suggested wording for
+   step 05: "From there, it's yours to download, print, share and keep, under the licence in your
+   session agreement."
+5. **OpenSign storage (optional).** OpenSign's privacy policy doesn't say where signed documents
+   are stored, which cloud host it uses, how long it keeps documents, or where the company (Qik
+   Innovations Private Limited) is based. The policy says contracts "may also be stored outside
+   Canada". To be specific, ask OpenSign, or download signed contracts to Drive and delete them from
    OpenSign.
-2. **Children in photos.** Family sessions will include children. Do you want a line saying a
-   parent or guardian books and consents for them, and how a parent can ask for a child's photo to
-   be taken down from the site or Instagram?
-3. **Referrers didn't consent.** A booker can type in a referrer's name and Instagram, email or
-   phone. That person never saw the form. The privacy policy explains this and how to have it
-   removed, and asks bookers to only share details the other person would be comfortable with.
-   Ask your reviewer whether that's enough under PIPA. A low-effort improvement: when you first
-   contact a referrer, say how you got their details and link to `/privacy#others`.
-4. **CASL (anti-spam).** Two things to check:
-   - The footer "Get updates" signup stores an email. Any newsletter you send needs your
-     identification and a working unsubscribe link, and you need a way to record unsubscribes.
-     There's no unsubscribe flow in the code today.
-   - Emailing a voucher code to a referrer who never signed up is arguably a commercial
-     message. CASL has a referral exemption, but it has conditions (for example, naming the person
-     who referred them). Confirm with your reviewer, and name the booker in the voucher email if
-     needed (the template already says "Thanks for sending {name} my way").
-5. **Passion Projects contract section.** `CAMPAIGN.copy` in `packages/core/src/campaigns.ts`
-   notes the acknowledgement is a placeholder "until the contract's feature section is written".
-   The terms say feature details are in the contract. Make sure that section exists before
-   launch, and that the privacy policy's description of the audio and written feature matches it.
-6. **The session agreement is missing things the site and terms rely on.** The sample agreement
-   has no deposit clause, no cancellation or rescheduling clause, and no Passion Projects feature
-   section. But the FAQ, Process page and these terms say a session is confirmed by a signed
-   agreement _and_ a 50% deposit, and they state a 48-hour cancellation policy. The terms now state
-   the cancellation policy themselves (taken from the FAQ) rather than saying "covered by your
-   contract". Consider adding to the agreement:
-   - the deposit amount, and that the date is only held once the deposit is paid;
-   - the cancellation, rescheduling and weather policy, and what happens if _you_ have to cancel
-     (illness, emergency);
-   - a line saying the website terms also apply where the agreement is silent (the terms already
-     say the agreement wins in a conflict);
-   - for Passion Projects, the audio interview and written feature.
-7. **Payment methods.** The terms list e-transfer, cash and cheque, from the FAQ. Update if you
-   now take cards or use a payment processor (which would also be a new service provider for the
-   privacy policy).
-8. **Business address.** The pages give your name, email and "British Columbia, Canada". Do you
-   want a mailing address or city listed? It isn't strictly required, but some reviewers prefer
-   one for the privacy contact.
-9. **Instagram DMs.** The process page says people can reach out by Instagram DM. The privacy
-   policy mentions messages on Instagram in general terms. Confirm you're happy with that.
-10. **"It's yours" on the Process page.** Step 05 says the final gallery is "yours. Download,
-    print, share, keep." The agreement says you keep copyright and the client gets a licence that
-    rules out selling or editing beyond basic cropping. The terms follow the agreement. Consider
-    softening the Process copy so it doesn't read as a transfer of ownership.
-11. **Licence wording.** The terms say the client "can't pass the licence on to someone else",
-    which is my plain-language version of "non-transferable". The agreement also lets clients use
-    photos commercially when that's "directly related to the stated purpose of the session".
-    Confirm both read the way you intend.
+
+### Resolved (Dec 15, 2026)
+
+- **Records:** invoices, contracts and income and expense records are kept in Google Drive and
+  Sheets. Email is on Google Workspace. The privacy policy says both.
+- **Business address:** not shown. Neither page needs a street address. The pages give Reed's name,
+  email and "British Columbia, Canada".
+- **Instagram DMs:** the general mention in the policy is enough.
+- **Licence wording:** fine for now. Revisit if a real disagreement shows where the wording matters.
+- **Referral voucher emails:** Reed is comfortable emailing a referrer their code, saying who
+  referred them and offering to delete their details. The policy already says referrers can ask
+  for their details to be deleted.
+- **Formal legal review:** not planned for now (see the note at the top).
 
 ## 4. Things the audit found that may need a code change
 
@@ -122,6 +105,9 @@ Per the brief, none of these were changed in this PR. They're recorded here for 
    regulators generally accept notice plus an easy opt-out for this kind of advertising tracking,
    but some reviewers will recommend a consent banner or at least an opt-out toggle. The privacy
    policy currently tells people how to block it in their browser and Meta settings.
+   **Reed (Dec 15):** undecided, and leaning towards removing it if he doesn't run ads. If it's
+   removed, delete the Meta Pixel bullet and the Meta provider line from the privacy policy, and
+   the cookie note about `_fbp`.
 2. **Private gallery URLs are sent to Meta and Vercel.** The Pixel, Vercel Analytics and Speed
    Insights are all in the root layout, so they run on `/private/[token]`. The gallery's secret
    access token is in that URL, so it's sent to Meta with the `PageView`. The password still
@@ -130,8 +116,11 @@ Per the brief, none of these were changed in this PR. They're recorded here for 
 3. **Retention isn't automated.** Nothing deletes old inquiries, bookings, vouchers, waitlist
    emails or gallery access logs. The retention section of the policy will need a manual routine
    or a scheduled job.
-4. **No unsubscribe for "Get updates".** `WaitlistEntry` has only `email` and `createdAt`. See
-   question 4.
+4. **No unsubscribe for "Get updates".** `WaitlistEntry` has only `email` and `createdAt`.
+   **Reed (Dec 15):** the signup isn't being used and no emails have been sent to it, so he'd
+   rather remove it. If it's removed, delete the "Email updates" sections and retention line from
+   the privacy policy, and decide what to do with the stored addresses (delete them, or keep them
+   without emailing).
 5. **Coming-soon mode hides the legal pages.** When `NEXT_PUBLIC_COMING_SOON=true`, `middleware.ts`
    redirects everything except `/coming-soon`, so `/privacy` and `/terms` aren't reachable, and the
    coming-soon page (which collects emails) has no footer. Not an issue while the site is live, but
