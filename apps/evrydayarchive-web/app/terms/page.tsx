@@ -10,7 +10,6 @@ import {
   LegalPage,
   LegalSection,
   LegalSubheading,
-  Placeholder,
   Term,
   linkCls
 } from '../components/legal-page';
@@ -45,7 +44,7 @@ const TermsPage = () => (
         {mailto}.
       </>
     }
-    effectiveDate={<Placeholder id="P1">effective date, set when published</Placeholder>}
+    effectiveDate="January 1, 2027"
     summary={[
       <>
         Sending a form is a request, not a booking. Your session is confirmed once we&apos;ve both

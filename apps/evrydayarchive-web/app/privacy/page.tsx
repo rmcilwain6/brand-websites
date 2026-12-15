@@ -7,7 +7,6 @@ import {
   LegalPage,
   LegalSection,
   LegalSubheading,
-  Placeholder,
   Term,
   linkCls
 } from '../components/legal-page';
@@ -36,7 +35,7 @@ const PrivacyPage = () => (
         not skimmed past. If anything is unclear, email me at {mailto}.
       </>
     }
-    effectiveDate={<Placeholder id="P1">effective date, set when published</Placeholder>}
+    effectiveDate="January 1, 2027"
     summary={[
       <>
         I collect what you type into the forms on this site, plus basic analytics about how the site
@@ -54,6 +53,9 @@ const PrivacyPage = () => (
       <>
         You can ask to see, correct or delete your information, or withdraw your consent, any time
         by emailing {mailto}.
+      </>,
+      <>
+        If you&apos;re in a photo I&apos;ve shared and want it taken down, for any reason, just ask.
       </>
     ]}
   >
@@ -159,8 +161,8 @@ const PrivacyPage = () => (
         Once you book, I also keep your signed session contract, your payment and invoice records,
         and the messages we send each other by email, text or Instagram. And, of course, the photos
         from your session. Contracts are sent and signed using OpenSign, an e-signature service. I
-        prepare invoices and keep my business records myself, without invoicing or accounting
-        software.
+        prepare invoices and keep my business records myself in Google Drive and Google Sheets,
+        without invoicing or accounting software.
       </p>
 
       <LegalSubheading>Collected automatically</LegalSubheading>
@@ -307,8 +309,9 @@ const PrivacyPage = () => (
         </li>
         <li>
           <Term>Google Workspace</Term> runs my business email ({CONTACT_EMAIL}), so it handles the
-          emails we send each other and anything attached to them. It also stores Passion Projects
-          interview recordings.
+          emails we send each other and anything attached to them. Google Drive and Google Sheets
+          store my contracts, invoices and business records, and Passion Projects interview
+          recordings.
         </li>
       </LegalList>
       <p>
@@ -326,16 +329,32 @@ const PrivacyPage = () => (
 
     <LegalSection id="photos" title="Photos and galleries">
       <p>
-        Your gallery is kept indefinitely, at my discretion, so you (and I) can go back to it. If
-        you&apos;d like your gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
+        Your gallery is kept indefinitely, at my discretion, so you (and I) can go back to it. I
+        also keep the original files from each session on my own drives. If you&apos;d like your
+        gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
+      </p>
+      <p>
         Your session contract also says how I can use your photos. Unless you tell me in writing
         before your final gallery is delivered that you&apos;d rather I didn&apos;t, I may use
         photos from your session in my portfolio, on this website, on social media and to promote
         the business. For more on how the photos can be used, see the{' '}
         <Link href="/terms" className={linkCls}>
           terms of service
-        </Link>{' '}
-        for more.
+        </Link>
+        .
+      </p>
+
+      <LegalSubheading>If you&apos;re in a photo but didn&apos;t book the session</LegalSubheading>
+      <p>
+        Some sessions, like weddings and events, include people who aren&apos;t my client, such as
+        guests, family members and children. The person who booked the session agrees to it, and
+        photos of the people around them can end up in the client&apos;s gallery.
+      </p>
+      <p>
+        If you&apos;re in a photo I&apos;ve shared publicly, on this website, on Instagram or
+        anywhere else, and you&apos;d like it taken down, email {mailto}. You don&apos;t need to
+        give a reason. If the photo is of your child (under 18), I&apos;ll take it down as soon as
+        you ask.
       </p>
     </LegalSection>
 
