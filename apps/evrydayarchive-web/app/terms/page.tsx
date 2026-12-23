@@ -282,7 +282,7 @@ const TermsPage = () => (
       <p>
         These terms are governed by the laws of British Columbia and the federal laws of Canada that
         apply there. If we ever have a dispute, I&apos;d like to talk it through with you first. If
-        that doesn&apos;t work, it will be handled by the courts of British Columbia.
+        that doesn&apos;t work, it will be handled by the courts and tribunals of British Columbia.
       </p>
     </LegalSection>
 
