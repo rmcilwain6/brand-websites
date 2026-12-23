@@ -42,7 +42,7 @@ else.
 | Notice of policy changes             | Significant changes emailed in advance, where you have the person's email.                                                                                                                                                                                                                                       | Drop "by email" if that isn't practical.                                                                                                                                 |
 | Voucher value over the session price | "The difference isn't paid out."                                                                                                                                                                                                                                                                                 | Matches `voucherDiscountCents` in `@repo/core`, which caps the discount at the total.                                                                                    |
 | Liability                            | Summarises the session agreement: reasonable care; lost or unusable images limited to a refund of the session fee; not liable for injury, loss or damage, events beyond control, or missed images from late arrival etc. Adds: no liability for indirect losses, and non-waivable consumer rights are preserved. | A blanket exclusion for injury may not be enforceable in BC, especially where negligence is involved. Ask your reviewer about this, in both the terms and the agreement. |
-| Dispute forum                        | Courts of British Columbia, after trying to talk it through.                                                                                                                                                                                                                                                     |                                                                                                                                                                          |
+| Dispute forum                        | Courts and tribunals of British Columbia, after trying to talk it through.                                                                                                                                                                                                                                       |                                                                                                                                                                          |
 | Site content                         | Photos, text, logo and design belong to Evryday Archive Co or the people credited. Don't reuse without asking.                                                                                                                                                                                                   |                                                                                                                                                                          |
 
 ## 3. Open questions
@@ -60,17 +60,16 @@ else.
    - Keep the current practice of not posting photos publicly when permission wasn't clear (as with
      the Science Centre work). Consider asking a parent before featuring an identifiable child in
      portfolio or promotion.
-2. **Passion Projects contract section.** No Passion Projects contract has been sent yet. Write the
-   feature section (audio interview, written feature, review before publishing, where it's shared)
-   before the first one goes out. Then update `CAMPAIGN.copy` in `packages/core/src/campaigns.ts`
-   and bump `ackVersion` if the acknowledgement wording changes. Check that the privacy policy's
-   description still matches.
-3. **Standard session agreement.** The sample agreement was a variant with the deposit and
-   cancellation clauses taken out, because the job had already started. Reed has a few variants.
-   Before go-live, compare the terms against the standard version: the 50% deposit, the 48-hour
-   cancellation and weather rules, and what happens if Reed has to cancel. The terms currently state
-   the cancellation policy themselves, taken from the FAQ. Also consider adding a line saying the
-   website terms apply where the agreement says nothing.
+2. **Passion Projects contract section.** Drafted Dec 23, 2026, outside this repo, and waiting on
+   Reed's review. Once it's approved, check that `CAMPAIGN.copy` in `packages/core/src/campaigns.ts`
+   and the privacy policy's Passion Projects section still match it, and bump `ackVersion` if the
+   acknowledgement wording changes. The privacy policy will also need to name the transcription tool
+   once one is chosen, and say that a published feature can be taken down on request.
+3. **Standard session agreement.** Compared Dec 23, 2026 with the version that has the deposit and
+   cancellation clauses. The 50% deposit, 48-hour cancellation rule, balance due date and image
+   licence all match the terms. A revised agreement is drafted and waiting on Reed's review. The
+   terms may then need small updates to match it: what happens if Reed has to cancel, how portfolio
+   use is agreed, the injury wording and the AI use restriction.
 4. **"It's yours" on the Process page.** Reed agrees this is worth softening, as part of a wider
    pass on site copy written 9 to 12 months ago. It isn't changed in this PR. Suggested wording for
    step 05: "From there, it's yours to download, print, share and keep, under the licence in your
