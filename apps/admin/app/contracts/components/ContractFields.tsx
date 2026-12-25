@@ -284,13 +284,13 @@ const ContractFields = ({ details, businessName, onChange, onInvalid }: Props) =
         />
         <CheckboxField
           label="Guests and other participants"
-          hint="For guests, staff or children. The client initials beside the heading."
+          hint="For guests, staff or children. The client initials beside the heading. Adds consent forms and a venue sign to download."
           checked={clauses.participants}
           onChange={setClause('participants')}
         />
         <CheckboxField
           label="People under 19 at an event"
-          hint="The organizer collects consent. Adds a parent consent form to download."
+          hint="The organizer has to collect signed parent consent forms."
           checked={clauses.minorsEvent}
           onChange={setClause('minorsEvent')}
         />
@@ -339,8 +339,11 @@ const ContractFields = ({ details, businessName, onChange, onInvalid }: Props) =
         </Section>
       )}
 
-      {clauses.minorsEvent && (
-        <Section title="Event consent details" description="Used on the parent consent form.">
+      {(clauses.participants || clauses.minorsEvent) && (
+        <Section
+          title="Event details for forms"
+          description="Used on the consent forms and venue sign. If the organizer or photo use is blank, the client and purpose are used."
+        >
           <TextField
             label="Event name"
             value={event.name}

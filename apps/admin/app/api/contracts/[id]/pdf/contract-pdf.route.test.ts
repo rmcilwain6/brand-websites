@@ -95,7 +95,7 @@ describe('GET /api/contracts/[id]/pdf', () => {
   it('uses the stored business for the extras of a sent contract', async () => {
     mocks.contractFindUnique.mockResolvedValue(sent({ minorsEvent: true, passionProjects: true }));
     const consent = await get('?part=consent');
-    expect(consent.headers.get('content-disposition')).toContain('Photo-Consent-Gala.pdf');
+    expect(consent.headers.get('content-disposition')).toContain('Photo-Consent-Under-19-Gala.pdf');
     expect(drawn()).toContain('Stored Studio');
     expect((await get('?part=release')).status).toBe(200);
   });

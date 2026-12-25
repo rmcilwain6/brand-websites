@@ -127,8 +127,8 @@ export const clean = (value: string): string =>
 const paths = (items: readonly LogoPath[]) =>
   items.map(({ d, fill }) => <Path key={d} d={d} fill={fill} />);
 
-const Logo = () => (
-  <Svg viewBox="62.5 71 731 221" style={{ width: 165, height: 49.9 }}>
+export const Logo = ({ width = 165 }: { width?: number }) => (
+  <Svg viewBox="62.5 71 731 221" style={{ width, height: (width * 221) / 731 }}>
     <Defs>
       <ClipPath id="camera">
         <Rect x={62.5} y={127.19} width={381} height={136.19} />
@@ -162,16 +162,27 @@ export const Label = ({ children }: { children: string }) => (
 );
 
 /** Small grey labels with values beside them. An empty value leaves a line to write on. */
-export const DetailRows = ({ rows }: { rows: readonly (readonly [string, string])[] }) => (
+export const DetailRows = ({
+  rows,
+  toSign = false
+}: {
+  rows: readonly (readonly [string, string])[];
+  /** Taller blank lines, with room to sign. */
+  toSign?: boolean;
+}) => (
   <View style={{ marginBottom: 6 }}>
     {rows.map(([label, value], index) => (
       // Rows stay whole, unless one has so many lines that it might not fit on any page.
       <View key={index} style={styles.detailRow} wrap={value.split('\n').length > 20}>
-        <View style={[styles.detailLabel, value ? {} : { paddingTop: 7 }]}>
+        <View style={[styles.detailLabel, value ? {} : { paddingTop: toSign ? 19 : 7 }]}>
           <Label>{label}</Label>
         </View>
         <View style={styles.detailValue}>
-          {value ? <Text>{clean(value)}</Text> : <View style={styles.detailBlank} />}
+          {value ? (
+            <Text>{clean(value)}</Text>
+          ) : (
+            <View style={toSign ? [styles.detailBlank, { height: 30 }] : styles.detailBlank} />
+          )}
         </View>
       </View>
     ))}
@@ -186,6 +197,18 @@ export const stampFor = (options: { draft: boolean; void?: boolean }): Stamp => 
   return options.draft ? 'DRAFT' : null;
 };
 
+export const StampMarks = ({ stamp }: { stamp: Stamp }) =>
+  stamp && (
+    <>
+      <Text fixed style={styles.watermark}>
+        {stamp}
+      </Text>
+      <View fixed style={styles.stamp}>
+        <Text>{stamp}</Text>
+      </View>
+    </>
+  );
+
 /** One or more printed pages, with the footer and any stamp. Neither moves the content. */
 export const LetterPage = ({
   reference,
@@ -197,16 +220,7 @@ export const LetterPage = ({
   children: React.ReactNode;
 }) => (
   <Page size="LETTER" style={styles.page}>
-    {stamp && (
-      <Text fixed style={styles.watermark}>
-        {stamp}
-      </Text>
-    )}
-    {stamp && (
-      <View fixed style={styles.stamp}>
-        <Text>{stamp}</Text>
-      </View>
-    )}
+    <StampMarks stamp={stamp} />
     {children}
     <View fixed style={styles.footer}>
       <Text style={styles.footerSide}>evrydayarchive.co</Text>

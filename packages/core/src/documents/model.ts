@@ -18,7 +18,12 @@ export const DocumentBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('paragraph'), text: z.string() }),
   z.object({ type: z.literal('list'), items: z.array(z.string()), ordered: z.boolean() }),
   /** Label and value pairs, such as session details. */
-  z.object({ type: z.literal('details'), rows: z.array(z.tuple([z.string(), z.string()])) }),
+  z.object({
+    type: z.literal('details'),
+    rows: z.array(z.tuple([z.string(), z.string()])),
+    /** Taller blank lines, with room to sign. */
+    toSign: z.boolean().optional()
+  }),
   /** Prices. The last `totalRows` rows are emphasised. */
   z.object({
     type: z.literal('amounts'),

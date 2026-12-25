@@ -122,7 +122,7 @@ const galleries = (d: ContractDetails, b: string): DocumentBlock[] => [
     : [
         h3('Preview Gallery'),
         p(
-          'The preview gallery is open for 14 days. It is only for viewing the images and marking favourites, and the client makes their selections before it closes.'
+          'The preview gallery is open for 14 days. It is only for viewing the images and marking favourites. Final editing starts once the client has made their selections. If they have not done so by the time the gallery closes, editing and delivery wait until they have, and the gallery can be reopened for them to choose.'
         ),
         p(
           `Preview images may not be downloaded, screenshotted, or copied in any other way. Doing so breaks this agreement and infringes the copyright of ${b}.`
@@ -458,36 +458,138 @@ export const buildFeatureReleaseDocument = (
   };
 };
 
-/** Printed by the organizer, one page per child. */
-export const buildParentConsentDocument = (
-  d: ContractDetails,
+/** Where a consent form or sign gets its details. A blank one prints as a line to fill in. */
+export type EventDetails = {
+  name: string;
+  date: string;
+  location: string;
+  organizer: string;
+  photoPurpose: string;
+};
+
+export const BLANK_EVENT: EventDetails = {
+  name: '',
+  date: '',
+  location: '',
+  organizer: '',
+  photoPurpose: ''
+};
+
+/** The event as the forms describe it, falling back to what the contract already says. */
+export const eventDetailsFrom = (d: ContractDetails): EventDetails => ({
+  name: d.event.name,
+  date: d.sessionDate ? formatDateOnly(d.sessionDate) : '',
+  location: d.location,
+  organizer: d.event.organizer || d.clientBusinessName || d.clientName,
+  photoPurpose: d.event.photoPurpose || d.purpose
+});
+
+const eventRows = (e: EventDetails): [string, string][] => [
+  ['Event', e.name],
+  ['Date', e.date],
+  ['Location', e.location],
+  ['Organizer', e.organizer],
+  ['Photos are for', e.photoPurpose]
+];
+
+/** These forms are signed on paper, so the lines can follow the text. */
+const signHere = (who: string): DocumentBlock => ({
+  type: 'details',
+  rows: [
+    [who, ''],
+    ['Signature', ''],
+    ['Date', '']
+  ],
+  toSign: true
+});
+
+/** For adult guests and staff, one page each. */
+export const buildGuestConsentDocument = (
+  e: EventDetails,
   business: BusinessProfile
 ): DocumentModel => {
   const b = business.businessName;
-  const organizer = blank(d.event.organizer);
   return {
-    title: 'Photo Consent',
+    title: 'Photo Consent (19 and Older)',
     blocks: [
       p(
-        `${blank(d.event.name)} is working with ${b} (${business.legalName}) as its photographer on ${d.sessionDate ? formatDateOnly(d.sessionDate) : blank('')} at ${blank(d.location)}. Photos will be shared with ${organizer}.`
+        `${b} (${business.legalName}) is photographing this event and will share the photos with the organizer.`
       ),
-      { type: 'details', rows: [["Child's name", '']] },
+      { type: 'details', rows: eventRows(e) },
       h3('1. Photos at the event'),
       {
         type: 'checkbox',
-        text: `Yes, my child may be photographed, and ${organizer} may use the photos for ${blank(d.event.photoPurpose)}.`
+        text: 'Yes, I may be photographed, and the organizer may use the photos as described above.'
       },
-      { type: 'checkbox', text: "No, please don't photograph my child." },
+      {
+        type: 'checkbox',
+        text: "No, please don't photograph me. I'll tell the photographer or organizer when I arrive."
+      },
+      h3(`2. Use by ${b}`),
+      {
+        type: 'checkbox',
+        text: `Yes, ${b} may also use photos of me in its portfolio and promotion, including its website and social media.`
+      },
+      { type: 'checkbox', text: 'No, please keep photos of me to the organizer only.' },
+      p(
+        `I am 19 or older. I can change my mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
+      ),
+      signHere('Your name')
+    ]
+  };
+};
+
+/** Signed by a parent or guardian, one page per child. */
+export const buildParentConsentDocument = (
+  e: EventDetails,
+  business: BusinessProfile
+): DocumentModel => {
+  const b = business.businessName;
+  return {
+    title: 'Photo Consent (Under 19)',
+    blocks: [
+      p(
+        `${b} (${business.legalName}) is photographing this event and will share the photos with the organizer. A parent or guardian fills in this form for anyone under 19.`
+      ),
+      { type: 'details', rows: [...eventRows(e), ["Child's name", '']] },
+      h3('1. Photos at the event'),
+      {
+        type: 'checkbox',
+        text: 'Yes, my child may be photographed, and the organizer may use the photos as described above.'
+      },
+      {
+        type: 'checkbox',
+        text: "No, please don't photograph my child. I'll tell the organizer how to recognize them."
+      },
       h3(`2. Use by ${b}`),
       {
         type: 'checkbox',
         text: `Yes, ${b} may also use photos of my child in its portfolio and promotion, including its website and social media.`
       },
-      { type: 'checkbox', text: `No, please keep the photos to ${organizer} only.` },
+      { type: 'checkbox', text: 'No, please keep photos of my child to the organizer only.' },
       p(
-        `Your child's name and personal information will never be posted with a photo. You can change your mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
+        `I am this child's parent or guardian and can agree to this for them. Their name will never be posted with a photo. I can change my mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
       ),
-      { type: 'signatures', parties: [{ party: 'Parent or guardian', name: '' }] }
+      signHere('Parent or guardian')
+    ]
+  };
+};
+
+export type VenueSign = { heading: string; intro: string; points: [string, string][] };
+
+/** To post where people arrive. It gives notice; it doesn't replace a signed form. */
+export const buildVenueSign = (e: EventDetails, business: BusinessProfile): VenueSign => {
+  const b = business.businessName;
+  return {
+    heading: 'Photos are being taken here today',
+    intro: `${b} is photographing ${e.name || 'this event'}${e.organizer ? ` for ${e.organizer}` : ''}. Photos may be shared online by the organizer and ${b}.`,
+    points: [
+      [
+        "Don't want to be in photos?",
+        "Tell the photographer or a host. No reason needed, and we'll leave you out."
+      ],
+      ['Here with someone under 19?', 'Ask a host for the parent and guardian consent form.'],
+      ['Spotted a photo of yourself later?', `Email ${business.email} to have it taken down.`]
     ]
   };
 };

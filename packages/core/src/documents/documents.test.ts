@@ -11,7 +11,8 @@ import {
 import {
   buildContractDocument,
   buildFeatureReleaseDocument,
-  buildParentConsentDocument
+  buildParentConsentDocument,
+  eventDetailsFrom
 } from './contract-wording';
 import {
   balanceInvoiceLines,
@@ -138,7 +139,12 @@ describe('contract wording', () => {
       event: { name: 'Camp', organizer: 'Camp Co', photoPurpose: 'its website' },
       feature: { nameAsShown: 'Alex' }
     });
-    expect(textOf(buildParentConsentDocument(d, business))).toContain('Camp Co');
+    expect(textOf(buildParentConsentDocument(eventDetailsFrom(d), business))).toContain('Camp Co');
+    // With no event details, the forms use what the contract says.
+    expect(eventDetailsFrom(details())).toMatchObject({
+      organizer: 'Alex Client',
+      photoPurpose: 'Portraits'
+    });
     expect(textOf(buildFeatureReleaseDocument(d, business))).toContain('about Alex');
   });
 });

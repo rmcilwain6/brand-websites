@@ -1,14 +1,18 @@
 import {
   buildContractDocument,
   buildFeatureReleaseDocument,
+  buildGuestConsentDocument,
   buildParentConsentDocument,
+  buildVenueSign,
   type BusinessProfile,
   BusinessProfileSchema,
   ContractDetailsSchema,
   createApiError,
   type DocumentModel,
   DocumentModelSchema,
-  jsonError
+  eventDetailsFrom,
+  jsonError,
+  type VenueSign
 } from '@repo/core';
 import { prisma } from '@repo/db';
 
@@ -17,7 +21,8 @@ import {
   businessForDraft,
   pdfFilename,
   pdfResponse,
-  renderDocumentPdf
+  renderDocumentPdf,
+  renderSignPdf
 } from '../../../../lib/documents';
 
 export const runtime = 'nodejs';
@@ -27,7 +32,11 @@ const notFound = (message: string) => jsonError(createApiError('NOT_FOUND', mess
 const unreadable = () =>
   jsonError(createApiError('INTERNAL', "This contract's saved copy can't be read."));
 
-/** The agreement, or an extra with ?part=consent or ?part=release. ?download=1 saves it. */
+const PARTS = ['consent', 'guest', 'sign', 'release'] as const;
+type Part = (typeof PARTS)[number];
+const isPart = (value: string): value is Part => (PARTS as readonly string[]).includes(value);
+
+/** The agreement, or an extra named by ?part. ?download=1 saves it. */
 export const GET = async (
   req: Request,
   { params }: { params: { id: string } }
@@ -36,7 +45,7 @@ export const GET = async (
   if (authError) return authError;
 
   const part = new URL(req.url).searchParams.get('part');
-  if (part !== null && part !== 'consent' && part !== 'release') {
+  if (part !== null && !isPart(part)) {
     return notFound('There is no such document.');
   }
 
@@ -50,8 +59,12 @@ export const GET = async (
   if (!parsedDetails.success) return unreadable();
   const details = parsedDetails.data;
 
-  if (part === 'consent' && !details.clauses.minorsEvent) {
-    return notFound('This contract has no consent form.');
+  const { participants, minorsEvent } = details.clauses;
+  if (part === 'consent' && !participants && !minorsEvent) {
+    return notFound('This contract has no parent consent form.');
+  }
+  if ((part === 'guest' || part === 'sign') && !participants) {
+    return notFound('This contract has no guest consent form or sign.');
   }
   if (part === 'release' && !details.clauses.passionProjects) {
     return notFound('This contract has no release.');
@@ -59,7 +72,8 @@ export const GET = async (
 
   // Once sent, only the stored copies count, whatever the wording or Settings say now.
   const frozen = contract.document !== null;
-  let model: DocumentModel;
+  let model: DocumentModel | null = null;
+  let sign: VenueSign | null = null;
   if (frozen && part === null) {
     const stored = DocumentModelSchema.safeParse(contract.document);
     if (!stored.success) return unreadable();
@@ -73,20 +87,25 @@ export const GET = async (
     } else {
       business = await businessForDraft();
     }
-    const build = {
-      agreement: buildContractDocument,
-      consent: buildParentConsentDocument,
-      release: buildFeatureReleaseDocument
-    }[part ?? 'agreement'];
-    model = build(details, business);
+    const event = eventDetailsFrom(details);
+    if (part === 'sign') sign = buildVenueSign(event, business);
+    else if (part === 'guest') model = buildGuestConsentDocument(event, business);
+    else if (part === 'consent') model = buildParentConsentDocument(event, business);
+    else if (part === 'release') model = buildFeatureReleaseDocument(details, business);
+    else model = buildContractDocument(details, business);
   }
 
   const isVoid = contract.status === 'VOID';
-  const pdf = await renderDocumentPdf(model, { draft: !frozen, void: isVoid });
-  const about = part === 'consent' ? details.event.name : details.clientName;
+  const options = { draft: !frozen, void: isVoid };
+  let pdf: Buffer;
+  if (sign) pdf = await renderSignPdf(sign, options);
+  else if (model) pdf = await renderDocumentPdf(model, options);
+  else return unreadable();
+  const forEvent = part === 'consent' || part === 'guest' || part === 'sign';
+  const about = (forEvent && details.event.name) || details.clientName;
   return pdfResponse(
     req,
     pdf,
-    pdfFilename(model.title, about, isVoid ? 'VOID' : !frozen && 'DRAFT')
+    pdfFilename(model?.title ?? 'Photography Sign', about, isVoid ? 'VOID' : !frozen && 'DRAFT')
   );
 };

@@ -21,7 +21,7 @@ export const contractName = (details: Pick<ContractDetails, 'clientName'>) =>
 
 export const contractPdfUrl = (
   contractId: string,
-  options: { part?: 'consent' | 'release'; download?: boolean } = {}
+  options: { part?: 'consent' | 'guest' | 'sign' | 'release'; download?: boolean } = {}
 ) => {
   const params = new URLSearchParams();
   if (options.part) params.set('part', options.part);
@@ -56,7 +56,27 @@ export const ContractDownloads = ({
         Download PDF
       </a>
     </li>
-    {clauses.minorsEvent && (
+    {clauses.participants && (
+      <>
+        <li>
+          <a
+            href={contractPdfUrl(contractId, { part: 'guest', download: true })}
+            className={`block ${secondaryButton}`}
+          >
+            Guest consent form
+          </a>
+        </li>
+        <li>
+          <a
+            href={contractPdfUrl(contractId, { part: 'sign', download: true })}
+            className={`block ${secondaryButton}`}
+          >
+            Venue sign
+          </a>
+        </li>
+      </>
+    )}
+    {(clauses.participants || clauses.minorsEvent) && (
       <li>
         <a
           href={contractPdfUrl(contractId, { part: 'consent', download: true })}

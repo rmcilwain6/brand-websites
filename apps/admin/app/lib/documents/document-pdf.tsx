@@ -137,7 +137,7 @@ const Block = ({ block }: { block: DocumentBlock }) => {
         </View>
       );
     case 'details':
-      return <DetailRows rows={block.rows} />;
+      return <DetailRows rows={block.rows} toSign={block.toSign} />;
     case 'amounts':
       return <Amounts block={block} />;
     case 'initials':

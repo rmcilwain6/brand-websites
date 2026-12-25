@@ -1,10 +1,14 @@
 import {
   buildContractDocument,
+  BLANK_EVENT,
   buildFeatureReleaseDocument,
+  buildGuestConsentDocument,
   buildParentConsentDocument,
+  buildVenueSign,
   type BusinessProfile,
   type ContractDetails,
   ContractDetailsSchema,
+  eventDetailsFrom,
   type InvoiceDocument
 } from '@repo/core';
 import { describe, expect, it, vi } from 'vitest';
@@ -12,7 +16,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@repo/db', () => ({ prisma: {} }));
 
 import { splitLongWord } from './fonts';
-import { pdfFilename, renderDocumentPdf, renderInvoicePdf } from './index';
+import { pdfFilename, renderDocumentPdf, renderInvoicePdf, renderSignPdf } from './index';
 import { clean } from './parts';
 import { horizontalLines, readPages } from './test-pdf';
 
@@ -94,10 +98,16 @@ describe('renderDocumentPdf', () => {
       clauses: allClauses,
       event: { name: 'Winter Showcase', organizer: 'Example Society', photoPurpose: 'its website' }
     });
-    for (const build of [buildParentConsentDocument, buildFeatureReleaseDocument]) {
+    const parent = (d: ContractDetails, b: BusinessProfile) =>
+      buildParentConsentDocument(eventDetailsFrom(d), b);
+    const guest = (d: ContractDetails, b: BusinessProfile) =>
+      buildGuestConsentDocument(eventDetailsFrom(d), b);
+    for (const build of [parent, guest, buildFeatureReleaseDocument]) {
       const pages = readPages(await renderDocumentPdf(build(d, business), { draft: false }));
       expect(pages).toHaveLength(1);
-      expect(linesToSign(pages[0])).toContainEqual([64, 290, 600]);
+      if (build === buildFeatureReleaseDocument) {
+        expect(linesToSign(pages[0])).toContainEqual([64, 290, 600]);
+      }
     }
   });
 
@@ -188,5 +198,35 @@ describe('pdfFilename', () => {
     const name = pdfFilename('a"; filename=../../x.exe\r\nSet-Cookie: b=1', 'c'.repeat(500));
     expect(name).toMatch(/^[A-Za-z0-9-]+\.pdf$/);
     expect(name.length).toBeLessThan(140);
+  });
+});
+
+describe('event forms and the venue sign', () => {
+  const filled = {
+    name: 'Riverside Community Dinner and Fundraiser',
+    date: 'January 20, 2027',
+    location: '100 Example Street, Kamloops, BC',
+    organizer: 'The Riverside Neighbourhood Association',
+    photoPurpose: 'its website, newsletter, social media and next year’s grant applications'
+  };
+
+  it('each fit on one page, filled in or blank', async () => {
+    const options = { draft: false };
+    for (const event of [BLANK_EVENT, filled]) {
+      const forms = [buildGuestConsentDocument, buildParentConsentDocument];
+      for (const build of forms) {
+        const pdf = await renderDocumentPdf(build(event, business), options);
+        expect(readPages(pdf)).toHaveLength(1);
+      }
+      expect(readPages(await renderSignPdf(buildVenueSign(event, business), options))).toHaveLength(
+        1
+      );
+    }
+    const long = {
+      ...filled,
+      name: 'The Annual Gathering of Example Societies '.repeat(4).trim(),
+      organizer: 'The Example Society of the Interior '.repeat(5).trim()
+    };
+    expect(readPages(await renderSignPdf(buildVenueSign(long, business), options))).toHaveLength(1);
   });
 });
