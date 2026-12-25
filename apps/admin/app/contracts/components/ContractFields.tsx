@@ -8,25 +8,36 @@ import {
   type JobType,
   type PriceLine
 } from '@repo/core/documents/contract';
+import { standardDeliverables, standardPaymentTerms } from '@repo/core/documents/contract-wording';
 import { formatCents } from '@repo/core/documents/money';
 import { useId, useRef, useState } from 'react';
 
 import { dollarsForInput, parseCount, parseDollars } from '../../lib/parse-amount';
 import { clausesForJobType } from './contract-client';
 import { secondaryButton } from './contract-display';
-import { CheckboxField, FieldRow, inputCls, ParsedField, Section, TextField } from './fields';
+import {
+  CheckboxField,
+  FieldRow,
+  inputCls,
+  ParsedField,
+  Section,
+  TextField,
+  WordingField
+} from './fields';
 
 const MAX_PRICE_LINES = 20;
 const MAX_IMAGES = 5000;
 
 type Props = {
   details: ContractDetails;
+  /** As the contract will name it. */
+  businessName: string;
   onChange: (update: (current: ContractDetails) => ContractDetails) => void;
   onInvalid: (id: string, invalid: boolean) => void;
 };
 
 /** Every field of a draft contract, in the order they appear in the document. */
-const ContractFields = ({ details, onChange, onInvalid }: Props) => {
+const ContractFields = ({ details, businessName, onChange, onInvalid }: Props) => {
   const { clauses, feature, event } = details;
   const jobTypeId = useId();
   const isEvent = details.jobType === 'AS_IT_UNFOLDS';
@@ -177,6 +188,15 @@ const ContractFields = ({ details, onChange, onInvalid }: Props) => {
         </FieldRow>
       </Section>
 
+      <Section title="Deliverables">
+        <WordingField
+          label="Deliverables wording"
+          standard={standardDeliverables(details, businessName)}
+          value={details.customDeliverables}
+          onChange={set('customDeliverables')}
+        />
+      </Section>
+
       <Section title="Prices">
         <CheckboxField
           label="Gifted session"
@@ -221,10 +241,28 @@ const ContractFields = ({ details, onChange, onInvalid }: Props) => {
               </div>
             </fieldset>
             <CheckboxField
-              label="Ask for a 50% deposit"
+              label="Ask for a deposit"
               hint="Off: the full amount is due before the gallery is delivered."
               checked={clauses.deposit}
               onChange={setClause('deposit')}
+            />
+            {clauses.deposit && (
+              <ParsedField<number | null>
+                label="Deposit amount (blank for half the total)"
+                value={details.customDepositCents}
+                onChange={set('customDepositCents')}
+                onInvalid={onInvalid}
+                parse={(text) => (text.trim() ? money.parse(text) : { value: null })}
+                format={(cents) => (cents === null ? '' : dollarsForInput(cents))}
+                error={money.error}
+                prefix="$"
+              />
+            )}
+            <WordingField
+              label="Payment terms"
+              standard={standardPaymentTerms(details)}
+              value={details.customPaymentTerms}
+              onChange={set('customPaymentTerms')}
             />
           </>
         )}
@@ -243,6 +281,12 @@ const ContractFields = ({ details, onChange, onInvalid }: Props) => {
           hint="Images can’t be put through generative AI tools."
           checked={clauses.aiRestriction}
           onChange={setClause('aiRestriction')}
+        />
+        <CheckboxField
+          label="Guests and other participants"
+          hint="For guests, staff or children. The client initials beside the heading."
+          checked={clauses.participants}
+          onChange={setClause('participants')}
         />
         <CheckboxField
           label="People under 19 at an event"

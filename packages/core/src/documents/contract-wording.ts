@@ -47,34 +47,68 @@ const sessionDetails = (d: ContractDetails): DocumentBlock[] => [
   }
 ];
 
-const deliverables = (d: ContractDetails, b: string): DocumentBlock[] => {
-  const { gifted } = d.clauses;
-  if (isEvent(d)) {
-    return [
-      h2('Deliverables'),
-      p(
-        `Coverage will be delivered as a single edited gallery. Image selection is at the discretion of ${b}, and reflects the length and pace of the event. The estimated number of images is ${count(d.imageCount)}.`
-      ),
-      p(
-        'Editing for events is lighter than for portrait sessions, to keep the candid quality of the work.'
-      ),
-      p(
-        `The final gallery will be delivered within 7 days of the event${gifted ? '' : ', once full payment has been received'}. It is the complete set of selected images, and additional images are not offered.`
-      )
-    ];
+/** Wording typed in the builder: blank lines separate paragraphs, and "- " starts a bullet. */
+const fromTyped = (typed: string): DocumentBlock[] => {
+  const blocks: DocumentBlock[] = [];
+  let lines: string[] = [];
+  let bullets: string[] = [];
+  const endParagraph = () => {
+    if (lines.length > 0) blocks.push(p(lines.join('\n')));
+    lines = [];
+  };
+  const endList = () => {
+    if (bullets.length > 0) blocks.push(ul(bullets));
+    bullets = [];
+  };
+  for (const line of typed.split(/\r?\n/).map((l) => l.trim())) {
+    const bullet = /^[-•]\s+(.+)$/.exec(line);
+    if (bullet) {
+      endParagraph();
+      bullets.push(bullet[1]);
+    } else {
+      endList();
+      if (line) lines.push(line);
+      else endParagraph();
+    }
   }
-  return [
-    h2('Deliverables'),
-    p(`The session includes up to ${count(d.imageCount)} finished and edited images.`),
-    p(
-      `Within 5 days of the session, the client will receive a preview gallery of lightly edited images. From this gallery, the client may select up to ${count(d.imageCount)} images for final editing. Additional images may be purchased at ${formatCents(d.extraImageCents)} per image.`
-    ),
-    p(
-      `Final, fully edited images will be delivered via an online gallery within 7 to 10 days after final selections are made${gifted ? '' : ' and final payment has been received'}.`
-    ),
-    p(`Editing style is at the discretion of ${b}.`)
-  ];
+  endParagraph();
+  endList();
+  return blocks;
 };
+
+/** What the Deliverables section says unless it's rewritten for one contract. */
+export const standardDeliverables = (d: ContractDetails, b: string): string => {
+  const { gifted } = d.clauses;
+  const paragraphs = isEvent(d)
+    ? [
+        `Coverage will be delivered as a single edited gallery. Image selection is at the discretion of ${b}, and reflects the length and pace of the event. The estimated number of images is ${count(d.imageCount)}.`,
+        'Editing for events is lighter than for portrait sessions, to keep the candid quality of the work.',
+        `The final gallery will be delivered within 7 days of the event${gifted ? '' : ', once full payment has been received'}. It is the complete set of selected images, and additional images are not offered.`
+      ]
+    : [
+        `The session includes up to ${count(d.imageCount)} finished and edited images.`,
+        `Within 5 days of the session, the client will receive a preview gallery of lightly edited images. From this gallery, the client may select up to ${count(d.imageCount)} images for final editing. Additional images may be purchased at ${formatCents(d.extraImageCents)} per image.`,
+        `Final, fully edited images will be delivered via an online gallery within 7 to 10 days after final selections are made${gifted ? '' : ' and final payment has been received'}.`,
+        `Editing style is at the discretion of ${b}.`
+      ];
+  return paragraphs.join('\n\n');
+};
+
+/** What the Payment section says under the prices, unless it's rewritten for one contract. */
+export const standardPaymentTerms = (d: ContractDetails): string =>
+  [
+    d.clauses.deposit
+      ? 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed and the deposit is received. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
+      : 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed. No deposit is required, and the full amount is due before the final gallery is delivered. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.',
+    isEvent(d)
+      ? 'No other charge applies unless the client agrees to it in writing first.'
+      : 'Additional images chosen from the preview gallery are added to the balance. Images purchased after delivery may be invoiced separately. No other charge applies unless the client agrees to it in writing first.'
+  ].join('\n\n');
+
+const deliverables = (d: ContractDetails, b: string): DocumentBlock[] => [
+  h2('Deliverables'),
+  ...fromTyped(d.customDeliverables ?? standardDeliverables(d, b))
+];
 
 const payment = (d: ContractDetails): DocumentBlock[] => {
   if (d.clauses.gifted) {
@@ -90,26 +124,20 @@ const payment = (d: ContractDetails): DocumentBlock[] => {
   if (t.discountCents > 0) rows.push([d.discount.label, formatCents(-t.discountCents)]);
   rows.push(['Total', formatCents(t.totalCents)]);
   if (d.clauses.deposit) {
-    rows.push(['Deposit (50%), due at booking', formatCents(t.depositCents)]);
-    rows.push(['Balance, due before final gallery delivery', formatCents(t.balanceCents)]);
+    // Rewritten terms say when each part is due, so the rows don't.
+    const due = d.customPaymentTerms === null;
+    const share = d.customDepositCents === null ? ' (50%)' : '';
+    rows.push([`Deposit${share}${due ? ', due at booking' : ''}`, formatCents(t.depositCents)]);
+    rows.push([
+      `Balance${due ? ', due before final gallery delivery' : ''}`,
+      formatCents(t.balanceCents)
+    ]);
   }
-  const blocks: DocumentBlock[] = [
+  return [
     h2('Payment'),
     { type: 'amounts', rows, totalRows: d.clauses.deposit ? 3 : 1 },
-    p(
-      d.clauses.deposit
-        ? 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed and the deposit is received. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
-        : 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed. No deposit is required, and the full amount is due before the final gallery is delivered. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
-    )
+    ...fromTyped(d.customPaymentTerms ?? standardPaymentTerms(d))
   ];
-  blocks.push(
-    p(
-      isEvent(d)
-        ? 'No other charge applies unless the client agrees to it in writing first.'
-        : 'Additional images chosen from the preview gallery are added to the balance. Images purchased after delivery may be invoiced separately. No other charge applies unless the client agrees to it in writing first.'
-    )
-  );
-  return blocks;
 };
 
 const cancelling = (d: ContractDetails, b: string): DocumentBlock[] => {
@@ -180,6 +208,26 @@ const responsibility = (d: ContractDetails, b: string): DocumentBlock[] => [
   p(
     `${b} is not responsible for missed images due to late arrival, uncooperative participants, restricted access, or conditions beyond reasonable control.`
   ),
+  ...(d.clauses.participants
+    ? [
+        { ...h3('Guests and Other Participants'), initials: true } as DocumentBlock,
+        p(
+          'This section applies when the session includes guests, staff, children, or other people besides the client. The client initials beside this heading to agree to it.'
+        ),
+        p('The client will:'),
+        ul([
+          'tell people in advance that photos will be taken, or post signage where they will see it on arrival;',
+          'point out anyone who must not be photographed before the session starts; and',
+          'make sure a parent or guardian has agreed for anyone under 19 who will be photographed.'
+        ]),
+        p(
+          `On request, ${b} will provide a photo consent form for participants, or signage saying that photography is taking place at the venue. Signage does not replace a parent or guardian's consent.`
+        ),
+        p(
+          `If an image shows someone who can be recognized and who did not want to be photographed, ${b} will remove it from the gallery once told.`
+        )
+      ]
+    : []),
   ...(d.clauses.minorsEvent
     ? [
         h3('People Under 19 at the Event'),
@@ -199,7 +247,7 @@ const responsibility = (d: ContractDetails, b: string): DocumentBlock[] => [
 const liability = (d: ContractDetails, b: string): DocumentBlock[] => [
   h2('Liability'),
   p(
-    `${b} will take reasonable care during the session. It is not liable for injury, loss, or damage during the session, except where caused by its own negligence, or for events beyond its control such as weather or third-party interference.`
+    `${b} will take reasonable care during the session. It is not liable for events beyond its control, such as weather or interference by other people. It is liable for injury, loss, or damage during the session only if its own negligence caused it.`
   ),
   p(
     d.clauses.gifted

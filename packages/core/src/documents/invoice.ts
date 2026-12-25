@@ -59,7 +59,7 @@ export const billToFromContract = (d: ContractDetails): string =>
 
 export const depositInvoiceLines = (d: ContractDetails): InvoiceLine[] => [
   {
-    description: '50% deposit for photography session',
+    description: `${d.customDepositCents === null ? '50% deposit' : 'Deposit'} for photography session`,
     quantity: 1,
     unitCents: contractTotals(d).depositCents
   }

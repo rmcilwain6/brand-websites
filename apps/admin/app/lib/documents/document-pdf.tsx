@@ -29,6 +29,8 @@ const SIGNATURES_TOP = {
 
 const styles = StyleSheet.create({
   h3: { fontSize: 11, fontWeight: 700, color: COLORS.dark, marginTop: 6, marginBottom: 3 },
+  /** Room beside the heading for initials, placed by hand in OpenSign. */
+  h3Initials: { marginTop: 16, marginBottom: 8 },
   paragraph: { marginBottom: 7 },
   list: { marginBottom: 4 },
   listItem: { flexDirection: 'row', marginBottom: 4 },
@@ -114,7 +116,10 @@ const Block = ({ block }: { block: DocumentBlock }) => {
       return block.level === 2 ? (
         <Heading2>{block.text}</Heading2>
       ) : (
-        <Text style={styles.h3} minPresenceAhead={56}>
+        <Text
+          style={block.initials ? [styles.h3, styles.h3Initials] : styles.h3}
+          minPresenceAhead={56}
+        >
           {clean(block.text)}
         </Text>
       );

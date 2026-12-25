@@ -25,13 +25,15 @@ const dateOnly = z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 
 /** Sections that switch on or off per contract. */
 export const ContractClausesSchema = z.object({
-  /** 50% to confirm the date. Off: the full amount is due before delivery. */
+  /** Part of the total up front to confirm the date. Off: the full amount is due before delivery. */
   deposit: z.boolean().default(true),
   /** No fee at all. Overrides prices and the deposit. */
   gifted: z.boolean().default(false),
   /** Lets a business resize images and add text or a logo. */
   businessUse: z.boolean().default(false),
   aiRestriction: z.boolean().default(true),
+  /** Guests, staff or children take part. The client agrees to tell them, and initials it. */
+  participants: z.boolean().default(false),
   /** The organizer collects parent consent. Also makes the consent form available. */
   minorsEvent: z.boolean().default(false),
   passionProjects: z.boolean().default(false)
@@ -61,6 +63,11 @@ export const ContractDetailsSchema = z.object({
   priceLines: z.array(PriceLineSchema).max(20).default([]),
   discount: PriceLineSchema.default({ label: '', amountCents: 0 }),
   clauses: ContractClausesSchema.default({}),
+  /** Null: half the total. */
+  customDepositCents: cents.nullable().default(null),
+  /** Rewritten for this contract. Null: the standard wording, which follows the other fields. */
+  customDeliverables: text(4000).nullable().default(null),
+  customPaymentTerms: text(4000).nullable().default(null),
   specialTerms: text(4000),
   feature: z
     .object({
@@ -86,7 +93,10 @@ export const emptyContractDetails = (): ContractDetails => ContractDetailsSchema
 
 /** Sensible clauses for a job type. Picking a type in the builder applies these. */
 export const defaultClausesFor = (jobType: JobType): ContractClauses =>
-  ContractClausesSchema.parse({ businessUse: jobType === 'IN_PRACTICE' });
+  ContractClausesSchema.parse({
+    businessUse: jobType === 'IN_PRACTICE',
+    participants: jobType === 'AS_IT_UNFOLDS'
+  });
 
 export type ContractTotals = {
   subtotalCents: number;
@@ -96,9 +106,9 @@ export type ContractTotals = {
   balanceCents: number;
 };
 
-/** The deposit is half the total, rounded down to a whole dollar ($225 gives $112 and $113). */
+/** Unless set by hand, the deposit is half the total, rounded down to a whole dollar ($225 gives $112 and $113). */
 export const contractTotals = (
-  details: Pick<ContractDetails, 'priceLines' | 'discount' | 'clauses'>
+  details: Pick<ContractDetails, 'priceLines' | 'discount' | 'clauses' | 'customDepositCents'>
 ): ContractTotals => {
   if (details.clauses.gifted) {
     return { subtotalCents: 0, discountCents: 0, totalCents: 0, depositCents: 0, balanceCents: 0 };
@@ -106,7 +116,9 @@ export const contractTotals = (
   const subtotalCents = details.priceLines.reduce((sum, line) => sum + line.amountCents, 0);
   const discountCents = Math.min(details.discount.amountCents, subtotalCents);
   const totalCents = subtotalCents - discountCents;
-  const depositCents = details.clauses.deposit ? Math.floor(totalCents / 200) * 100 : 0;
+  const depositCents = details.clauses.deposit
+    ? Math.min(details.customDepositCents ?? Math.floor(totalCents / 200) * 100, totalCents)
+    : 0;
   return {
     subtotalCents,
     discountCents,
@@ -138,7 +150,8 @@ export const contractProblems = (
   need(details.location, 'Location');
   need(details.duration, 'Duration');
   need(details.purpose, 'Purpose of the session');
-  need(details.imageCount, 'Number of images');
+  if (details.customDeliverables === null) need(details.imageCount, 'Number of images');
+  else need(details.customDeliverables, 'Deliverables wording');
   if (!details.clauses.gifted) {
     need(details.priceLines.length > 0, 'At least one price');
     need(
@@ -147,6 +160,16 @@ export const contractProblems = (
     );
     need(contractTotals(details).totalCents > 0, 'A total above $0, or mark the session as gifted');
     need(!details.discount.amountCents || details.discount.label, 'A name for the discount');
+    if (details.customPaymentTerms !== null) {
+      need(details.customPaymentTerms, 'Payment terms wording');
+    }
+    if (details.clauses.deposit && details.customDepositCents !== null) {
+      need(details.customDepositCents > 0, 'A deposit above $0, or switch the deposit off');
+      need(
+        details.customDepositCents <= contractTotals(details).totalCents,
+        'A deposit no larger than the total'
+      );
+    }
   }
   if (details.clauses.passionProjects) {
     need(details.feature.nameAsShown, 'Name to show in the feature');

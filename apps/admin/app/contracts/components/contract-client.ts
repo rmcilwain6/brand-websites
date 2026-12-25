@@ -15,6 +15,7 @@ export type SavedContract = { status: ContractStatus; details: unknown; updatedA
 export const clausesForJobType = (current: ContractClauses, jobType: JobType): ContractClauses => ({
   ...defaultClausesFor(jobType),
   gifted: current.gifted,
+  participants: current.participants || defaultClausesFor(jobType).participants,
   minorsEvent: current.minorsEvent,
   passionProjects: current.passionProjects
 });

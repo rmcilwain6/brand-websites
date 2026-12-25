@@ -11,7 +11,9 @@ export const DocumentBlockSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('heading'),
     text: z.string(),
-    level: z.union([z.literal(2), z.literal(3)])
+    level: z.union([z.literal(2), z.literal(3)]),
+    /** Leaves room beside the heading for the client to initial. */
+    initials: z.boolean().optional()
   }),
   z.object({ type: z.literal('paragraph'), text: z.string() }),
   z.object({ type: z.literal('list'), items: z.array(z.string()), ordered: z.boolean() }),

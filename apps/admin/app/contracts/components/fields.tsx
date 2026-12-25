@@ -89,6 +89,46 @@ export const TextField = ({ label, value, onChange, hint, rows, ...rest }: TextF
   );
 };
 
+/** Contract wording that starts as standard text and can be rewritten for one contract. */
+export const WordingField = ({
+  label,
+  standard,
+  value,
+  onChange
+}: {
+  label: string;
+  /** Follows the other fields for as long as `value` is null. */
+  standard: string;
+  value: string | null;
+  onChange: (value: string | null) => void;
+}) => (
+  <div className="flex flex-col items-start gap-2">
+    <div className="w-full">
+      <TextField
+        label={label}
+        value={value ?? standard}
+        onChange={(text) => onChange(text === standard ? null : text)}
+        maxLength={4000}
+        rows={10}
+        hint={
+          value === null
+            ? 'Standard wording. Edit it for this contract only. Leave a blank line between paragraphs, or start a line with “- ” for a bullet.'
+            : 'Edited for this contract. It no longer follows the other fields, so check any numbers and dates in it.'
+        }
+      />
+    </div>
+    {value !== null && (
+      <button
+        type="button"
+        onClick={() => onChange(null)}
+        className="rounded text-sm text-indigo-600 hover:text-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+      >
+        Go back to the standard wording
+      </button>
+    )}
+  </div>
+);
+
 type ParsedFieldProps<T> = {
   label: string;
   value: T;

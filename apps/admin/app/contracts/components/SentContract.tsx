@@ -31,9 +31,10 @@ const SentContract = ({ contract, details: d }: Props) => {
   const { clauses } = d;
   const sections = [
     clauses.gifted && 'Gifted session',
-    !clauses.gifted && (clauses.deposit ? '50% deposit' : 'No deposit'),
+    !clauses.gifted && (clauses.deposit ? 'Deposit' : 'No deposit'),
     clauses.businessUse && 'Business use',
     clauses.aiRestriction && 'AI use restriction',
+    clauses.participants && 'Guests and other participants',
     clauses.minorsEvent && 'People under 19 at the event',
     clauses.passionProjects && 'Passion Projects feature'
   ].filter(Boolean);

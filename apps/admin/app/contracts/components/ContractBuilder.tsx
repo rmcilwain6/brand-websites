@@ -167,7 +167,12 @@ const ContractBuilder = ({ contractId, initialDetails, updatedAt, business, head
           {/* Locked while sending, so nothing typed then can be left out of the sent copy. */}
           <fieldset disabled={busy} className="min-w-0">
             <legend className="sr-only">Contract details</legend>
-            <ContractFields details={details} onChange={change} onInvalid={markInvalid} />
+            <ContractFields
+              details={details}
+              businessName={business?.businessName ?? 'the photographer'}
+              onChange={change}
+              onInvalid={markInvalid}
+            />
           </fieldset>
 
           <section aria-labelledby="files-heading" className="flex flex-col gap-3">

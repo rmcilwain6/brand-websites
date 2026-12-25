@@ -143,6 +143,56 @@ describe('contract wording', () => {
   });
 });
 
+describe('wording changed for one contract', () => {
+  it('uses the standard wording until it is rewritten, then exactly what was typed', () => {
+    expect(textOf(buildContractDocument(details(), business))).toContain('up to 10 finished');
+    const doc = buildContractDocument(
+      details({ customDeliverables: 'One gallery.\n\n- 5 prints\n- 1 album\n\nDone by May.' }),
+      business
+    );
+    const at = doc.blocks.findIndex((b) => b.type === 'heading' && b.text === 'Deliverables');
+    expect(doc.blocks.slice(at + 1, at + 4)).toEqual([
+      { type: 'paragraph', text: 'One gallery.' },
+      { type: 'list', items: ['5 prints', '1 album'], ordered: false },
+      { type: 'paragraph', text: 'Done by May.' }
+    ]);
+    expect(textOf(doc)).not.toContain('finished and edited');
+  });
+
+  it('drops the due dates from the price rows when the payment terms are rewritten', () => {
+    const text = textOf(
+      buildContractDocument(details({ customPaymentTerms: 'All due at delivery.' }), business)
+    );
+    expect(text).toContain('All due at delivery.');
+    expect(text).not.toContain('due at booking');
+  });
+
+  it('takes a deposit of any size up to the total', () => {
+    const custom = details({ customDepositCents: 5000 });
+    expect(depositInvoiceLines(custom)[0]).toMatchObject({ unitCents: 5000 });
+    expect(depositInvoiceLines(custom)[0].description).not.toContain('50%');
+    expect(contractTotals(custom)).toMatchObject({ depositCents: 5000, balanceCents: 17500 });
+    expect(textOf(buildContractDocument(custom, business))).not.toContain('50%');
+    expect(contractProblems(details({ customDepositCents: 99999 }), business)).toEqual([
+      'A deposit no larger than the total'
+    ]);
+    expect(contractProblems(details({ customDepositCents: 0 }), business)).toHaveLength(1);
+  });
+
+  it('will not send an emptied section', () => {
+    expect(contractProblems(details({ customDeliverables: '' }), business)).toEqual([
+      'Deliverables wording'
+    ]);
+  });
+
+  it('asks for initials only when other people take part', () => {
+    const initialed = (d: ContractDetails) =>
+      buildContractDocument(d, business).blocks.filter((b) => b.type === 'heading' && b.initials);
+    expect(initialed(details())).toHaveLength(0);
+    expect(initialed(details({ clauses: { participants: true } }))).toHaveLength(1);
+  });
+});
+
 describe('invoices', () => {
   it('bills the deposit, then everything else', () => {
     const d = details({ discount: { label: 'Voucher', amountCents: 1500 } });
