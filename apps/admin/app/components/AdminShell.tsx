@@ -10,6 +10,7 @@ const navItems = [
   { label: 'Packages', href: '/packages' },
   { label: 'Bookings', href: '/bookings' },
   { label: 'Contracts', href: '/contracts' },
+  { label: 'Invoices', href: '/invoices' },
   { label: 'Vouchers', href: '/vouchers' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'Availability', href: '/availability' },

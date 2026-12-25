@@ -41,6 +41,7 @@ Single-password session auth. Login at `/login`, logout via the sidebar. Session
 | Packages           | `/packages`  | Live — CRUD with per-package modifiers                                                     |
 | Reviews            | `/reviews`   | Live — CRUD, linked to galleries, displayed on public site                                 |
 | Contracts          | `/contracts` | Live — session agreements: prefill from a booking, autosaving draft, PDF, sent/signed/void |
+| Invoices           | `/invoices`  | Live — drafts, numbering on issue, payments, void, duplicate, CSV export by year           |
 | Settings           | `/settings`  | Live — business details for documents, last invoice number used per year                   |
 | Availability slots | —            | Not built — needed before `/book` can show available dates                                 |
 | Booking requests   | —            | Not built — needed to view and respond to incoming booking requests                        |
