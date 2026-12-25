@@ -25,7 +25,7 @@ function countFrames(panelWidth: number): number {
   return Math.max(MIN_FRAMES, count);
 }
 
-export function GalleryRow({ onCountChange }: { onCountChange?: (count: number) => void }) {
+export function GalleryRow() {
   const panelRef = useRef<HTMLDivElement>(null);
   // Default to 3 (laptop assumption) to minimise layout shift on hydration.
   const [count, setCount] = useState(3);
@@ -33,16 +33,14 @@ export function GalleryRow({ onCountChange }: { onCountChange?: (count: number) 
   useEffect(() => {
     const recalculate = () => {
       if (!panelRef.current) return;
-      const newCount = countFrames(panelRef.current.offsetWidth);
-      setCount(newCount);
-      onCountChange?.(newCount);
+      setCount(countFrames(panelRef.current.offsetWidth));
     };
 
     recalculate();
     const ro = new ResizeObserver(recalculate);
     if (panelRef.current) ro.observe(panelRef.current);
     return () => ro.disconnect();
-  }, [onCountChange]);
+  }, []);
 
   return (
     // Outer div fills the panel — used only to measure available width via ref.

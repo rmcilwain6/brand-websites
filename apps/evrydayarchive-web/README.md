@@ -22,7 +22,6 @@ pnpm --filter admin dev   # runs on port 3001
 | Variable                  | Purpose                                                                  |
 | ------------------------- | ------------------------------------------------------------------------ |
 | `ADMIN_API_BASE_URL`      | Base URL of the admin app — galleries and packages are fetched from here |
-| `DATABASE_URL`            | Neon PostgreSQL connection string — used for waitlist writes only        |
 | `NEXT_PUBLIC_COMING_SOON` | Set `"true"` to redirect all routes to `/coming-soon`                    |
 | `RESEND_API_KEY`          | Resend API key — required when email notifications are wired up          |
 | `NOTIFICATION_EMAIL`      | Address to receive booking/inquiry notifications                         |
@@ -31,7 +30,7 @@ pnpm --filter admin dev   # runs on port 3001
 
 ## Coming-soon mode
 
-Set `NEXT_PUBLIC_COMING_SOON=true` in the app's environment. Middleware will redirect every route to `/coming-soon` except `/api/*`. The coming-soon page includes a waitlist email capture form that writes directly to the DB.
+Set `NEXT_PUBLIC_COMING_SOON=true` in the app's environment. Middleware will redirect every route to `/coming-soon` except `/api/*`.
 
 To turn it off, remove the var (or set it to anything other than `"true"`). Requests to `/coming-soon` will then redirect back to `/`.
 
@@ -52,7 +51,7 @@ To turn it off, remove the var (or set it to anything other than `"true"`). Requ
 | `/faq`              | Live    | FAQ accordion                                                                                                                             |
 | `/contact`          | Live    | Contact form                                                                                                                              |
 | `/about`            | Live    | About page with archive carousel                                                                                                          |
-| `/coming-soon`      | Live    | Waitlist capture — only active when `NEXT_PUBLIC_COMING_SOON=true`                                                                        |
+| `/coming-soon`      | Live    | Launch placeholder — only active when `NEXT_PUBLIC_COMING_SOON=true`                                                                      |
 
 ---
 
@@ -80,4 +79,4 @@ Key shared components: `Frame`, `Placard`, `SiteHeader`, `SiteFooter`, `Logo`, `
 - All gallery and package data is fetched server-side from the admin API via `@repo/core` helpers (`fetchPublicGalleries`, `fetchPublicGalleryDetail`, `fetchPublicPackages`).
 - Pages that fetch external data use `export const dynamic = 'force-dynamic'` with `{ next: { revalidate: 60 } }` on individual fetch calls.
 - Images are served via Cloudinary using a custom Next.js image loader in `next.config.mjs`.
-- Waitlist entries write directly to the Neon DB via `@repo/db` (the only place the public app touches the DB directly).
+- The public app never connects to the DB directly; reads and writes go through the admin API.
