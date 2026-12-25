@@ -43,8 +43,8 @@ const PrivacyPage = () => (
       </>,
       <>
         I don&apos;t sell your information. A few service providers store or process it for me
-        (hosting, database, email, photo galleries, analytics and Meta advertising). Some of them
-        are in the United States.
+        (hosting, database, email, photo galleries and analytics). Some of them are in the United
+        States.
       </>,
       <>
         If someone named you on a booking form, for example as the person who referred them, I have
@@ -128,7 +128,9 @@ const PrivacyPage = () => (
         If you&apos;re featured, the session includes an interview that I record as audio only (no
         video), and I write a feature built around what you tell me. You read the feature before it
         goes live. It&apos;s published on this website and shared on Instagram. The audio recording
-        is stored in my Google Workspace account and deleted within a year of the session.
+        is stored in my Google Workspace account and deleted within a year of the session. I turn it
+        into text with software on my own device, and don&apos;t send it to a transcription service.
+        Features are for people 19 and older.
       </p>
 
       <LegalSubheading>Contact form</LegalSubheading>
@@ -142,10 +144,11 @@ const PrivacyPage = () => (
         get a confirmation email.
       </p>
 
-      <LegalSubheading>Email updates</LegalSubheading>
+      <LegalSubheading>Earlier email signups</LegalSubheading>
       <p>
-        The &ldquo;Get updates&rdquo; box in the site footer asks only for your email address, which
-        I save in my database so I can send you news about the business.
+        The site used to have an email signup for updates. It&apos;s gone now, but I still have the
+        addresses people entered. I don&apos;t send anything to them, and I&apos;ll delete yours if
+        you ask.
       </p>
 
       <LegalSubheading>Private galleries</LegalSubheading>
@@ -160,9 +163,9 @@ const PrivacyPage = () => (
       <p>
         Once you book, I also keep your signed session contract, your payment and invoice records,
         and the messages we send each other by email, text or Instagram. And, of course, the photos
-        from your session. Contracts are sent and signed using OpenSign, an e-signature service. I
-        prepare invoices and keep my business records myself in Google Drive and Google Sheets,
-        without invoicing or accounting software.
+        from your session. I prepare contracts and invoices in the site&apos;s private admin, so
+        their details are stored in my database, and I keep copies in Google Drive. Contracts are
+        signed using OpenSign, an e-signature service.
       </p>
 
       <LegalSubheading>Collected automatically</LegalSubheading>
@@ -170,7 +173,7 @@ const PrivacyPage = () => (
         Like most websites, this one collects some information about your visit without you typing
         anything. See{' '}
         <a href="#cookies" className={linkCls}>
-          Cookies, analytics and advertising
+          Cookies and analytics
         </a>{' '}
         below.
       </p>
@@ -216,9 +219,8 @@ const PrivacyPage = () => (
           your feature.
         </li>
         <li>To create, send and redeem vouchers, and to thank the people who referred you.</li>
-        <li>To send you updates, if you signed up for them.</li>
         <li>To keep private galleries secure.</li>
-        <li>To understand how the site is used and how well my ads work, so I can improve both.</li>
+        <li>To understand how the site is used, so I can improve it.</li>
       </LegalList>
       <p>
         I won&apos;t use your information for something unrelated to these without asking you first,
@@ -226,34 +228,19 @@ const PrivacyPage = () => (
       </p>
     </LegalSection>
 
-    <LegalSection id="cookies" title="Cookies, analytics and advertising">
+    <LegalSection id="cookies" title="Cookies and analytics">
       <p>This site uses a small number of tools that run in your browser:</p>
       <LegalList>
         <li>
           <Term>Vercel Web Analytics</Term> counts page visits and tells me things like which pages
           are popular, which site sent you, and roughly what country and type of device you&apos;re
-          on. It doesn&apos;t use cookies, and it isn&apos;t used to identify you.
+          on. It doesn&apos;t use cookies, and it isn&apos;t used to identify you. It isn&apos;t
+          used on private gallery pages.
         </li>
         <li>
           <Term>Vercel Speed Insights</Term> measures how quickly pages load on real devices, so I
-          can fix slow ones. It doesn&apos;t use cookies.
-        </li>
-        <li>
-          <Term>Meta Pixel</Term> is a piece of code from Meta, the company behind Facebook and
-          Instagram. When you open a page, it tells Meta which page you visited. It sets a cookie
-          (usually called <code>_fbp</code>) so Meta can recognise your browser on later visits, and
-          Meta may connect the visit to a Facebook or Instagram account if you&apos;re logged in. I
-          use it to measure whether my Instagram and Facebook ads bring people to the site, and to
-          show ads to people who have visited. Meta handles that information under its own{' '}
-          <a
-            href="https://www.facebook.com/privacy/policy/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkCls}
-          >
-            privacy policy
-          </a>
-          .
+          can fix slow ones. It doesn&apos;t use cookies, and it isn&apos;t used on private gallery
+          pages.
         </li>
       </LegalList>
       <p>The site also stores a few things in your browser for its own use:</p>
@@ -271,12 +258,10 @@ const PrivacyPage = () => (
         The site&apos;s host, Vercel, also keeps standard server logs, such as IP addresses and the
         pages requested, to run and secure the site.
       </p>
-      <LegalSubheading>Your choices</LegalSubheading>
       <p>
-        You can block or delete cookies in your browser settings, and most browsers can block
-        tracking scripts like the Meta Pixel. You can manage how Meta uses information from websites
-        for ads in your Facebook or Instagram settings, under ad preferences. The site still works
-        if you do any of these.
+        There are no advertising trackers on this site. You can block or delete cookies in your
+        browser settings, and the site still works, though you&apos;d need to enter a gallery
+        password again.
       </p>
     </LegalSection>
 
@@ -290,8 +275,8 @@ const PrivacyPage = () => (
           <Term>Vercel</Term> hosts the website and provides Web Analytics and Speed Insights.
         </li>
         <li>
-          <Term>Neon</Term> hosts the database where booking requests, vouchers, email signups and
-          private gallery access logs are stored.
+          <Term>Neon</Term> hosts the database where booking requests, contract and invoice details,
+          vouchers, earlier email signups and private gallery access logs are stored.
         </li>
         <li>
           <Term>Resend</Term> sends the site&apos;s emails, such as booking confirmations, contact
@@ -301,17 +286,16 @@ const PrivacyPage = () => (
           <Term>Cloudinary</Term> stores and serves the photos in client galleries and on the site.
         </li>
         <li>
-          <Term>Meta</Term> provides the Meta Pixel described above, and Instagram, where Passion
-          Projects features and some photos are shared.
+          <Term>Meta</Term> runs Instagram, where Passion Projects features and some photos are
+          shared, and where we might message each other.
         </li>
         <li>
           <Term>OpenSign</Term> is used to send and sign session contracts.
         </li>
         <li>
-          <Term>Google Workspace</Term> runs my business email ({CONTACT_EMAIL}), so it handles the
-          emails we send each other and anything attached to them. Google Drive and Google Sheets
-          store my contracts, invoices and business records, and Passion Projects interview
-          recordings.
+          <Term>Google</Term> runs my email, including {CONTACT_EMAIL}, so it handles the emails we
+          send each other and anything attached to them. Google Drive and Google Sheets store copies
+          of my contracts, invoices and business records, and Passion Projects interview recordings.
         </li>
       </LegalList>
       <p>
@@ -334,10 +318,11 @@ const PrivacyPage = () => (
         gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
       </p>
       <p>
-        Your session contract also says how I can use your photos. Unless you tell me in writing
-        before your final gallery is delivered that you&apos;d rather I didn&apos;t, I may use
-        photos from your session in my portfolio, on this website, on social media and to promote
-        the business. For more on how the photos can be used, see the{' '}
+        I only use photos from your session in my portfolio, on this website, on social media or to
+        promote the business if you agree by initialing that part of your session contract.
+        Contracts signed before this policy took effect may say I can use them unless you told me
+        otherwise. Either way, you can change your mind and ask me to take a photo down. For more on
+        how the photos can be used, see the{' '}
         <Link href="/terms" className={linkCls}>
           terms of service
         </Link>
@@ -358,6 +343,24 @@ const PrivacyPage = () => (
       </p>
     </LegalSection>
 
+    <LegalSection id="young-people" title="People under 19">
+      <p>
+        I don&apos;t use photos in which someone under 19 can be recognized in my portfolio or to
+        promote the business unless their parent or guardian has agreed in writing. When young
+        people may be photographed at an event, I ask the organizer to collect a signed consent form
+        from a parent or guardian first.
+      </p>
+    </LegalSection>
+
+    <LegalSection id="features" title="Published features">
+      <p>
+        If you&apos;re in a Passion Projects feature, I&apos;ll correct mistakes you point out and
+        take down photos of you if you ask. If you want the story itself changed or removed, email{' '}
+        {mailto} and we&apos;ll talk it through. I can&apos;t recall copies other people have saved
+        or shared. This doesn&apos;t limit your rights under BC privacy law.
+      </p>
+    </LegalSection>
+
     <LegalSection id="retention" title="How long I keep it">
       <LegalList>
         <li>
@@ -375,7 +378,8 @@ const PrivacyPage = () => (
           it.
         </li>
         <li>
-          <Term>Email updates:</Term> kept until you unsubscribe or ask me to remove you.
+          <Term>Earlier email signups:</Term> kept until I delete the list or you ask me to remove
+          you.
         </li>
         <li>
           <Term>Private gallery access logs:</Term> kept for up to 12 months.
@@ -413,7 +417,7 @@ const PrivacyPage = () => (
         </li>
         <li>correct anything that&apos;s wrong;</li>
         <li>delete your information; or</li>
-        <li>stop using it for something you agreed to before, such as email updates.</li>
+        <li>stop using it for something you agreed to before, such as using your photos.</li>
       </LegalList>
       <p>
         Email {mailto}. I may need to confirm who you are before I share anything. I&apos;ll reply

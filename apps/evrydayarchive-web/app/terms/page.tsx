@@ -110,11 +110,8 @@ const TermsPage = () => (
           <Term>Cancelling and rescheduling.</Term> If you cancel more than 48 hours before your
           session, you get a full refund of your deposit, or you can put it towards a new date. If
           you cancel within 48 hours, the deposit is kept. If the weather doesn&apos;t cooperate, we
-          can reschedule with no penalty (see the{' '}
-          <Link href="/faq" className={linkCls}>
-            FAQ
-          </Link>
-          ).
+          can reschedule with no penalty. If I have to cancel, you choose a new date or a full
+          refund of everything you&apos;ve paid.
         </li>
         <li>
           <Term>Accurate details.</Term> Please give accurate contact and session details, so I can
@@ -128,8 +125,8 @@ const TermsPage = () => (
         and deposit process applies. Applying to be featured doesn&apos;t guarantee a feature.
         Features are chosen for variety, and you&apos;ll be photographed either way. If you&apos;re
         featured, the session includes an audio-only interview and a written feature published on
-        this website and shared on Instagram. You&apos;ll read the feature before it goes live. The
-        details are in your contract.
+        this website and shared on Instagram. Nothing goes live until you&apos;ve read it and said
+        yes. Features are for people 19 and older. The details are in your contract.
       </p>
     </LegalSection>
 
@@ -211,9 +208,13 @@ const TermsPage = () => (
           cropping, or using them for anything unlawful or defamatory.
         </li>
         <li>
-          <Term>I may share photos from your session</Term> in my portfolio, on this website, on
-          social media and to promote the business, unless you tell me in writing before your final
-          gallery is delivered that you&apos;d rather I didn&apos;t.
+          <Term>I ask before sharing your photos.</Term> I only use them in my portfolio, on this
+          website, on social media or to promote the business if you agree by initialing that part
+          of your contract. Contracts signed before these terms took effect may work differently.
+        </li>
+        <li>
+          <Term>Please keep the photos out of generative AI tools,</Term> unless your contract says
+          otherwise.
         </li>
       </LegalList>
       <p>
@@ -256,11 +257,12 @@ const TermsPage = () => (
         </li>
         <li>
           I take reasonable care during every session. If images are lost or unusable because of a
-          technical failure, the most I&apos;m responsible for is a refund of your session fee.
+          technical failure, the most I&apos;m responsible for is a refund of what you&apos;ve paid.
         </li>
         <li>
-          I&apos;m not responsible for injury, loss or damage during a session, or for things
-          outside my control, such as weather, equipment failure or other people getting in the way.
+          I&apos;m not responsible for injury, loss or damage during a session, unless it&apos;s
+          caused by my own negligence, or for things outside my control, such as weather or other
+          people getting in the way.
         </li>
         <li>
           I&apos;m not responsible for missed images caused by late arrival, uncooperative
