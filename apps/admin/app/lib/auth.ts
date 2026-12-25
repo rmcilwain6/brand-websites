@@ -7,7 +7,10 @@ import { getAdminEnv } from './env';
 const SESSION_COOKIE_NAME = 'admin_session';
 const SESSION_MAX_AGE_MS = 1000 * 60 * 60 * 24 * 7;
 
+const SESSION_TOKEN_TYPE = 'admin_session';
+
 type SessionPayload = {
+  type: typeof SESSION_TOKEN_TYPE;
   iat: number;
   exp: number;
 };
@@ -25,6 +28,7 @@ export const createAdminSessionToken = (): string => {
   const env = getAdminEnv();
   const now = Date.now();
   const payload: SessionPayload = {
+    type: SESSION_TOKEN_TYPE,
     iat: now,
     exp: now + SESSION_MAX_AGE_MS
   };
@@ -61,6 +65,10 @@ export const verifyAdminSessionToken = (token: string | undefined): boolean => {
 
   try {
     const payload = JSON.parse(base64UrlDecode(encodedPayload)) as SessionPayload;
+
+    if (payload.type !== SESSION_TOKEN_TYPE) {
+      return false;
+    }
 
     if (Date.now() > payload.exp) {
       return false;
