@@ -17,6 +17,7 @@
     "@prisma/nextjs-monorepo-workaround-plugin": "^7.5.0",
     "@react-email/components": "^1.0.10",
     "@react-email/render": "^2.0.4",
+    "@react-pdf/renderer": "^4.9.2",
     "@repo/core": "workspace:*",
     "@repo/db": "workspace:*",
     "@repo/ui": "workspace:*",

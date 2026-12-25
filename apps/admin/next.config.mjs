@@ -9,7 +9,15 @@ const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@repo/ui', '@repo/core'],
   experimental: {
-    outputFileTracingRoot: path.join(__dirname, '../../')
+    outputFileTracingRoot: path.join(__dirname, '../../'),
+    serverComponentsExternalPackages: ['@react-pdf/renderer'],
+    // Read from disk by app/lib/documents/fonts.ts. The key is a glob, so [id] can't be used.
+    outputFileTracingIncludes: {
+      '/api/**/pdf': [
+        './public/voucher-image/plus-jakarta-sans-*.woff',
+        './app/lib/documents/fonts/*.woff'
+      ]
+    }
   },
   // Keep the whole admin app, including redirects and API responses, out of search results.
   headers: async () => [
