@@ -575,21 +575,18 @@ export const buildParentConsentDocument = (
   };
 };
 
-export type VenueSign = { heading: string; intro: string; points: [string, string][] };
+export type VenueSign = { heading: string; intro: string; notes: string[] };
 
 /** To post where people arrive. It gives notice; it doesn't replace a signed form. */
 export const buildVenueSign = (e: EventDetails, business: BusinessProfile): VenueSign => {
   const b = business.businessName;
   return {
-    heading: 'Photos are being taken here today',
+    heading: "We're taking photos today",
     intro: `${b} is photographing ${e.name || 'this event'}${e.organizer ? ` for ${e.organizer}` : ''}. Photos may be shared online by the organizer and ${b}.`,
-    points: [
-      [
-        "Don't want to be in photos?",
-        "Tell the photographer or a host. No reason needed, and we'll leave you out."
-      ],
-      ['Here with someone under 19?', 'Ask a host for the parent and guardian consent form.'],
-      ['Spotted a photo of yourself later?', `Email ${business.email} to have it taken down.`]
+    notes: [
+      "If you'd rather not be in them, just let the photographer or a host know.",
+      "If you're here with someone under 19, please ask a host for a consent form.",
+      `If you see a photo of yourself later and would like it taken down, email ${business.email}.`
     ]
   };
 };

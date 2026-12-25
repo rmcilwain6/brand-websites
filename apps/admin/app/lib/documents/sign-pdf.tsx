@@ -14,22 +14,20 @@ import { FONT_STACK, registerFonts } from './fonts';
 import { clean, COLORS, Logo, StampMarks, stampFor } from './parts';
 
 const styles = StyleSheet.create({
-  page: { padding: 54, fontFamily: FONT_STACK, color: COLORS.dark, lineHeight: 1.35 },
-  heading: { fontSize: 50, fontWeight: 700, lineHeight: 1.12, marginTop: 40 },
-  rule: { height: 4, backgroundColor: COLORS.accent, marginTop: 20, marginBottom: 22 },
-  intro: { fontSize: 19, marginBottom: 26 },
-  question: { fontSize: 21, fontWeight: 700 },
-  answer: { fontSize: 18, marginTop: 3, marginBottom: 20 },
-  footer: { fontSize: 13, color: COLORS.muted, marginTop: 'auto' }
+  page: {
+    paddingVertical: 72,
+    paddingHorizontal: 96,
+    fontFamily: FONT_STACK,
+    color: COLORS.text,
+    lineHeight: 1.5
+  },
+  heading: { fontSize: 30, lineHeight: 1.25, color: COLORS.dark, marginTop: 120 },
+  rule: { width: 48, height: 1.5, backgroundColor: COLORS.accent, marginTop: 20, marginBottom: 24 },
+  text: { fontSize: 15, marginBottom: 14 },
+  footer: { fontSize: 10.5, color: COLORS.muted, marginTop: 'auto' }
 });
 
-/** Long event and organizer names get smaller type, so the sign stays on one page. */
-const introSize = (text: string): number => {
-  if (text.length <= 240) return 19;
-  return text.length <= 360 ? 15 : 11;
-};
-
-/** A one-page sign to post at a venue, large enough to read from a few steps away. Server only. */
+/** A one-page sign to post at a venue, quiet, but readable from a couple of steps away. Server only. */
 export const renderSignPdf = async (
   sign: VenueSign,
   options: { draft: boolean; void?: boolean }
@@ -40,17 +38,13 @@ export const renderSignPdf = async (
       <PdfDocument title={sign.heading}>
         <Page size="LETTER" style={styles.page}>
           <StampMarks stamp={stampFor(options)} />
-          <Logo width={230} />
+          <Logo width={150} />
           <Text style={styles.heading}>{clean(sign.heading)}</Text>
           <View style={styles.rule} />
-          <Text style={[styles.intro, { fontSize: introSize(sign.intro) }]}>
-            {clean(sign.intro)}
-          </Text>
-          {sign.points.map(([question, answer]) => (
-            <View key={question} wrap={false}>
-              <Text style={styles.question}>{clean(question)}</Text>
-              <Text style={styles.answer}>{clean(answer)}</Text>
-            </View>
+          {[sign.intro, ...sign.notes].map((text) => (
+            <Text key={text} style={styles.text}>
+              {clean(text)}
+            </Text>
           ))}
           <Text style={styles.footer}>How we handle photos: evrydayarchive.co/privacy</Text>
         </Page>
