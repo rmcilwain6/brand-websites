@@ -13,9 +13,11 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Pass through the coming-soon page, API routes, private gallery links, and any static file
+  // Pass through the coming-soon page, legal pages, API routes, private gallery links, and any static file
   if (
     pathname === '/coming-soon' ||
+    pathname === '/privacy' ||
+    pathname === '/terms' ||
     pathname.startsWith('/api/') ||
     pathname.startsWith('/private/') ||
     /\.\w+$/.test(pathname)

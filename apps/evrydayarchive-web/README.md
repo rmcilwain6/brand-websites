@@ -30,7 +30,7 @@ pnpm --filter admin dev   # runs on port 3001
 
 ## Coming-soon mode
 
-Set `NEXT_PUBLIC_COMING_SOON=true` in the app's environment. Middleware will redirect every route to `/coming-soon` except `/api/*`.
+Set `NEXT_PUBLIC_COMING_SOON=true` in the app's environment. Middleware will redirect every route to `/coming-soon` except `/privacy`, `/terms`, `/private/*` and `/api/*`.
 
 To turn it off, remove the var (or set it to anything other than `"true"`). Requests to `/coming-soon` will then redirect back to `/`.
 
