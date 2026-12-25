@@ -292,6 +292,7 @@ model BookingRequest {
   timeSlot           TimeSlot?            @relation(fields: [timeSlotId], references: [id], onDelete: SetNull)
   referralVoucher    Voucher?             @relation("VoucherSource")
   redeemedVouchers   Voucher[]            @relation("VoucherRedeemed")
+  contracts          Contract[]
 
   @@index([campaign])
   @@index([packageId])
@@ -333,4 +334,110 @@ model Voucher {
   @@index([status])
   @@index([type])
   @@index([redeemedBookingId])
+}
+
+/// See CONTRACT_STATUSES in @repo/core.
+enum ContractStatus {
+  DRAFT
+  SENT
+  SIGNED
+  VOID
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  VOID
+}
+
+enum InvoiceKind {
+  DEPOSIT
+  BALANCE
+  OTHER
+}
+
+enum PaymentMethod {
+  E_TRANSFER
+  CASH
+  CHEQUE
+  OTHER
+}
+
+/// Who contracts and invoices come from. One row, id "default", edited in admin settings.
+model BusinessProfile {
+  id              String   @id @default("default")
+  legalName       String
+  businessName    String
+  mailingAddress  String
+  email           String
+  etransferEmail  String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+/// A session agreement. Copies of the client's details live on the row, so it outlives its
+/// booking: business records have to be kept for six years.
+model Contract {
+  id               String          @id @default(cuid())
+  bookingRequestId String?
+  status           ContractStatus  @default(DRAFT)
+  clientName       String          @default("")
+  clientEmail      String          @default("")
+  sessionDate      DateTime?       @db.Date
+  totalCents       Int             @default(0)
+  depositCents     Int             @default(0)
+  /// ContractDetails in @repo/core. What the builder edits.
+  details          Json
+  /// Set when sent: DocumentModel in @repo/core, the exact text the client received.
+  document         Json?
+  /// Set when sent: the BusinessProfile at that moment, for the consent form and release.
+  business         Json?
+  /// Set when sent: CONTRACT_WORDING_VERSION.
+  wordingVersion   Int?
+  sentAt           DateTime?
+  signedAt         DateTime?
+  voidedAt         DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  bookingRequest   BookingRequest? @relation(fields: [bookingRequestId], references: [id], onDelete: SetNull)
+  invoices         Invoice[]
+
+  @@index([bookingRequestId])
+  @@index([status])
+}
+
+model Invoice {
+  id            String         @id @default(cuid())
+  contractId    String?
+  kind          InvoiceKind    @default(OTHER)
+  status        InvoiceStatus  @default(DRAFT)
+  /// EAC-2027-001. Given out when issued, never reused, kept when void.
+  number        String?        @unique
+  clientName    String         @default("")
+  billTo        String         @default("")
+  /// InvoiceLine[] in @repo/core.
+  lines         Json
+  totalCents    Int            @default(0)
+  notes         String         @default("")
+  dueOn         DateTime?      @db.Date
+  issuedOn      DateTime?      @db.Date
+  paidOn        DateTime?      @db.Date
+  paymentMethod PaymentMethod?
+  /// Set when issued: InvoiceDocument in @repo/core, exactly what the client received.
+  document      Json?
+  voidedAt      DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  /// A contract with invoices can't be deleted.
+  contract      Contract?      @relation(fields: [contractId], references: [id], onDelete: Restrict)
+
+  @@index([contractId])
+  @@index([status])
+}
+
+/// The last invoice number used in each year. Raised in the same transaction that issues one.
+model InvoiceCounter {
+  year         Int @id
+  lastSequence Int @default(0)
 }

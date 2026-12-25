@@ -2,6 +2,8 @@ export { prisma } from './client';
 export type {
   BookingRequest,
   BookingRequestStatus,
+  BusinessProfile,
+  Contract,
   Gallery,
   GalleryImage,
   GalleryStatus,
@@ -9,6 +11,8 @@ export type {
   Inquiry,
   InquiryStatus,
   InquiryType,
+  Invoice,
+  InvoiceCounter,
   Package,
   PackageModifier,
   PackageStatus,
