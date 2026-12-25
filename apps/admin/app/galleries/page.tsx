@@ -1,6 +1,8 @@
 import { prisma } from '@repo/db';
 import Link from 'next/link';
 
+import { requireAdminPage } from '../lib/require-admin-page';
+
 export const dynamic = 'force-dynamic';
 
 type GallerySummary = {
@@ -11,6 +13,8 @@ type GallerySummary = {
 };
 
 const GalleriesPage = async () => {
+  requireAdminPage();
+
   const galleries = await prisma.gallery.findMany({
     orderBy: { createdAt: 'desc' }
   });

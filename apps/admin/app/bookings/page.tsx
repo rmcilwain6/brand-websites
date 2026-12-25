@@ -2,6 +2,8 @@ import { APPLICANT_STATUS_LABELS, CAMPAIGN, campaignLabel } from '@repo/core';
 import { prisma } from '@repo/db';
 import Link from 'next/link';
 
+import { requireAdminPage } from '../lib/require-admin-page';
+
 export const dynamic = 'force-dynamic';
 
 type BookingPayload = {
@@ -27,6 +29,8 @@ const chip = (active: boolean) =>
   }`;
 
 const BookingsPage = async ({ searchParams }: { searchParams: { campaign?: string } }) => {
+  requireAdminPage();
+
   // The current round, plus any earlier round that has bookings.
   const withCampaign = await prisma.bookingRequest.findMany({
     where: { campaign: { not: null } },

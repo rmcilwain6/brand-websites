@@ -1,9 +1,12 @@
 import { prisma } from '@repo/db';
+import { requireAdminPage } from '../lib/require-admin-page';
 import AvailabilityManager from './components/AvailabilityManager';
 
 export const dynamic = 'force-dynamic';
 
 const AvailabilityPage = async () => {
+  requireAdminPage();
+
   const slots = await prisma.timeSlot.findMany({ orderBy: { startsAt: 'asc' } });
 
   const serialized = slots.map((s) => ({

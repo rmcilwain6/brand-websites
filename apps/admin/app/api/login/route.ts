@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 
+import { logAccessEvent } from '../../lib/access-log';
 import {
   createAdminSessionToken,
   getSessionCookieName,
@@ -12,6 +13,8 @@ export const POST = async (req: Request): Promise<Response> => {
   const password = formData.get('password');
 
   if (!verifyAdminPassword(typeof password === 'string' ? password : null)) {
+    logAccessEvent('login_failed', new URL(req.url).pathname);
+
     const url = new URL('/login', req.url);
     url.searchParams.set('error', '1');
     return NextResponse.redirect(url);
