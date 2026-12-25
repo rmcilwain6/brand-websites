@@ -33,7 +33,6 @@ Use this file as the **single source of truth for current project status and nex
 - `admin` → Vercel, domain: `admin.evrydayarchive.co`
 - Database → Neon PostgreSQL (live, shared across local dev and production)
 - Public site reads gallery/package data from the admin API (`ADMIN_API_BASE_URL`)
-- Public site also writes directly to the DB for waitlist entries (`DATABASE_URL`)
 - Coming-soon mode: `NEXT_PUBLIC_COMING_SOON=true` in public app env → middleware redirects everything to `/coming-soon`
 
 ---
@@ -76,7 +75,7 @@ Use this file as the **single source of truth for current project status and nex
 - ✅ Site footer
 - ✅ Mobile menu
 - ✅ Theme toggle (dark mode)
-- ✅ Coming-soon page with waitlist email capture
+- ✅ Coming-soon page
 - ✅ Middleware coming-soon gate (`NEXT_PUBLIC_COMING_SOON`)
 
 **Home page (`/`)**

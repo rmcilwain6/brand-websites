@@ -11,7 +11,9 @@ import Image from '../../components/img';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: false }
+  robots: { index: false, follow: false },
+  // The URL contains the gallery's access token, so never send it as a referrer.
+  referrer: 'no-referrer'
 };
 
 const cookieName = (token: string) => `private_access_${token}`;

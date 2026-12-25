@@ -2,7 +2,6 @@ import Image from './img';
 import Link from 'next/link';
 
 import { FooterCredits } from './footer-credits';
-import { FooterEmailCapture } from './footer-email-capture';
 
 const NAV = [
   { href: '/portfolio', label: 'Portfolio' },
@@ -19,8 +18,8 @@ export const SiteFooter = () => {
     <footer className="border-t border-border bg-canvas">
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-6 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center gap-10 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-stretch sm:gap-10">
-          {/* Brand — mobile: order 1 | desktop: col 1 row 1 */}
-          <div className="order-1 space-y-2 text-center sm:col-start-1 sm:row-start-1 sm:text-left">
+          {/* Brand — mobile: order 1 | desktop: col 1, both rows */}
+          <div className="order-1 space-y-2 text-center sm:col-start-1 sm:row-start-1 sm:row-span-2 sm:text-left">
             {/* Camera icon mark */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo/icon.svg" alt="" className="mx-auto h-8 w-auto sm:mx-0" />
@@ -28,17 +27,12 @@ export const SiteFooter = () => {
             <p className="text-xs text-ink-faint">Documenting life across BC</p>
           </div>
 
-          {/* Email capture — mobile: order 2 | desktop: col 3 row 1 */}
-          <div className="order-2 w-full max-w-[300px] sm:max-w-none sm:col-start-3 sm:row-start-1 sm:ml-auto sm:w-3/5">
-            <FooterEmailCapture />
-          </div>
-
-          {/* Social — mobile: order 3 | desktop: col 1 row 2 */}
-          <div className="order-3 space-y-2 text-center sm:col-start-1 sm:row-start-2 sm:text-left">
+          {/* Social — mobile: order 2 | desktop: col 3 row 1 */}
+          <div className="order-2 space-y-2 text-center sm:col-start-3 sm:row-start-1 sm:text-right">
             <p className="text-xs font-medium uppercase tracking-widest text-ink-faint">
               Find me on
             </p>
-            <div className="flex items-center justify-center gap-4 sm:justify-start">
+            <div className="flex items-center justify-center gap-4 sm:justify-end">
               <a
                 href="https://www.instagram.com/evrydayarchive.co/"
                 target="_blank"
@@ -102,10 +96,10 @@ export const SiteFooter = () => {
             ))}
           </nav>
 
-          {/* Back to entrance — mobile: order 4 | desktop: col 3 row 2 */}
+          {/* Back to entrance — mobile: order 3 | desktop: col 3 row 2 */}
           <Link
             href="/"
-            className="order-4 flex items-center justify-center gap-2.5 text-sm text-ink-faint transition-colors duration-fast hover:text-ink sm:col-start-3 sm:row-start-2 sm:mt-auto sm:self-end sm:justify-end"
+            className="order-3 flex items-center justify-center gap-2.5 text-sm text-ink-faint transition-colors duration-fast hover:text-ink sm:col-start-3 sm:row-start-2 sm:mt-auto sm:self-end sm:justify-end"
           >
             Back to the entrance
             {/* Entrance icon — Zach Bogart / Noun Project */}
