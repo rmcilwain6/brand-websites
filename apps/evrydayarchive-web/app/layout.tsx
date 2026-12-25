@@ -10,7 +10,6 @@ import { SiteHeader } from './components/site-header';
 import { SiteFooter } from './components/site-footer';
 import { NavigationFeedback } from './components/navigation-feedback';
 import { PageFade } from './components/page-fade';
-import { MetaPixel } from './components/meta-pixel';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -151,7 +150,6 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
-        <MetaPixel />
       </body>
     </html>
   );
