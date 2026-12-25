@@ -74,3 +74,32 @@ export const COVERED_RANGES: readonly (readonly [number, number])[] = [
   [0x2212, 0x2212],
   [0x2215, 0x2215]
 ];
+
+export const isCovered = (character: string): boolean => {
+  const code = character.codePointAt(0) ?? 0;
+  return COVERED_RANGES.some(([first, last]) => code >= first && code <= last);
+};
+
+/**
+ * What to tell Reed when a document holds letters the fonts can't print, or null when it's fine.
+ * A name that prints wrong on a contract is worse than one that won't send yet. Pass any value;
+ * every string inside it is checked.
+ */
+export const unprintableProblem = (value: unknown): string | null => {
+  const missing = new Set<string>();
+  const visit = (item: unknown): void => {
+    if (typeof item === 'string') {
+      for (const character of item.normalize('NFC')) {
+        if (!/[\p{C}\s]/u.test(character) && !isCovered(character)) missing.add(character);
+      }
+    } else if (item && typeof item === 'object') {
+      Object.values(item).forEach(visit);
+    }
+  };
+  visit(value);
+  // A combining accent needs something to sit on, or it can't be seen in the message.
+  const shown = [...missing].slice(0, 10).map((c) => (/\p{M}/u.test(c) ? `\u25cc${c}` : c));
+  return shown.length > 0
+    ? `Characters the PDF can\u2019t print: ${shown.join(' ')}. Use a different spelling`
+    : null;
+};

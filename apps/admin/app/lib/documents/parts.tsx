@@ -14,7 +14,7 @@ import {
 } from '@react-pdf/renderer';
 import * as React from 'react';
 
-import { COVERED_RANGES } from './font-coverage';
+import { isCovered } from './font-coverage';
 import { FONT_STACK } from './fonts';
 import { LOGO_CAMERA, LOGO_DETAIL, type LogoPath } from './logo-paths';
 
@@ -108,11 +108,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1
   }
 });
-
-const isCovered = (character: string): boolean => {
-  const code = character.codePointAt(0) ?? 0;
-  return COVERED_RANGES.some(([first, last]) => code >= first && code <= last);
-};
 
 /**
  * Text as it can be drawn. A letter the fonts don't have (Chinese or Punjabi, for example) becomes

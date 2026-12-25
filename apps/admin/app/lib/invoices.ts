@@ -21,11 +21,21 @@ import {
 import { type Prisma, prisma } from '@repo/db';
 import { z } from 'zod';
 
+import { unprintableProblem } from './documents/font-coverage';
 import { fromDbDate, toDbDate, yearOf } from './invoice-dates';
 import { type InvoiceWarning, invoiceWarnings } from './invoice-warnings';
 
 /** Longer than Prisma's defaults, so invoices issued together wait for each other. */
 const TRANSACTION_OPTIONS = { maxWait: 10_000, timeout: 15_000 };
+
+/** What's missing, plus anything the PDF couldn't print. */
+const draftProblems = (
+  draft: { billTo: string; lines: InvoiceLine[]; notes: string },
+  business: BusinessProfile | null
+): string[] => {
+  const unprintable = unprintableProblem([draft, business]);
+  return [...invoiceProblems(draft, business), ...(unprintable ? [unprintable] : [])];
+};
 
 /** Room to spare below the largest number the database column holds. */
 export const MAX_TOTAL_CENTS = 10_000_000_00;
@@ -153,7 +163,7 @@ export const loadInvoice = async (id: string): Promise<InvoiceView | null> => {
     updatedAt: invoice.updatedAt.toISOString(),
     problems:
       invoice.status === 'DRAFT'
-        ? invoiceProblems({ billTo: invoice.billTo, lines }, business)
+        ? draftProblems({ billTo: invoice.billTo, lines, notes: invoice.notes }, business)
         : [],
     warnings: warningsFor(invoice, lines)
   };
@@ -312,7 +322,10 @@ export const issueInvoice = async (options: {
       }
 
       const lines = parseLines(invoice.lines);
-      const problems = invoiceProblems({ billTo: invoice.billTo, lines }, business);
+      const problems = draftProblems(
+        { billTo: invoice.billTo, lines, notes: invoice.notes },
+        business
+      );
       if (problems.length > 0 || !business) {
         throw new InvoiceError(
           'VALIDATION_ERROR',

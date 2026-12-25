@@ -21,6 +21,7 @@ import {
   isRealDate,
   readContractDetails
 } from '../../../lib/contracts';
+import { unprintableProblem } from '../../../lib/documents/font-coverage';
 
 type Context = { params: { id: string } };
 
@@ -98,7 +99,14 @@ const changeStatus = async (contract: Contract, status: ContractStatus): Promise
       createApiError('VALIDATION_ERROR', 'Some details are still missing.', { problems })
     );
   }
-  return updateUnchanged(contract, frozenContractColumns(details, business, now));
+  const frozen = frozenContractColumns(details, business, now);
+  const unprintable = unprintableProblem([frozen.document, details]);
+  if (unprintable) {
+    return jsonError(
+      createApiError('VALIDATION_ERROR', `${unprintable}.`, { problems: [unprintable] })
+    );
+  }
+  return updateUnchanged(contract, frozen);
 };
 
 /** `{ details }` edits a draft. `{ status }` moves it along; marking it sent freezes the text. */
