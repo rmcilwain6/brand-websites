@@ -14,6 +14,7 @@ import { notFound } from 'next/navigation';
 import { formatTimestamp } from '../../../emails/components/format';
 import { VOUCHER_VERDICT } from '../../../emails/components/voucher-verdict';
 import { checkEnteredVoucher, sameName } from '../../lib/booking-email-data';
+import { requireAdminPage } from '../../lib/require-admin-page';
 
 import ApplicantStatusControl from './ApplicantStatusControl';
 import BookingActions from './BookingActions';
@@ -59,6 +60,8 @@ const fmtDelta = (cents: number | null): string => {
 };
 
 const BookingDetailPage = async ({ params }: { params: { id: string } }) => {
+  requireAdminPage();
+
   const booking = await prisma.bookingRequest.findUnique({
     where: { id: params.id },
     include: {

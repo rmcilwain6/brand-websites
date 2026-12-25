@@ -1,9 +1,12 @@
 import { prisma } from '@repo/db';
+import { requireAdminPage } from '../lib/require-admin-page';
 import ScheduleManager from './components/ScheduleManager';
 
 export const dynamic = 'force-dynamic';
 
 const SchedulePage = async () => {
+  requireAdminPage();
+
   const [locations, windows] = await Promise.all([
     prisma.location.findMany({ orderBy: { name: 'asc' } }),
     prisma.locationWindow.findMany({

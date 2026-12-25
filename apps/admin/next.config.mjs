@@ -11,6 +11,10 @@ const nextConfig = {
   experimental: {
     outputFileTracingRoot: path.join(__dirname, '../../')
   },
+  // Keep the whole admin app, including redirects and API responses, out of search results.
+  headers: async () => [
+    { source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }
+  ],
   webpack: (config, { isServer }) => {
     if (isServer) {
       config.plugins = [...config.plugins, new PrismaPlugin()];

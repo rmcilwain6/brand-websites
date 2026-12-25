@@ -3,9 +3,13 @@ import Link from 'next/link';
 import { type Package } from '@repo/db';
 import { prisma } from '@repo/db';
 
+import { requireAdminPage } from '../lib/require-admin-page';
+
 export const dynamic = 'force-dynamic';
 
 const PackagesPage = async () => {
+  requireAdminPage();
+
   const packages = await prisma.package.findMany({
     orderBy: { createdAt: 'desc' },
     include: {

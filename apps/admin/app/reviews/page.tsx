@@ -1,9 +1,13 @@
 import { prisma } from '@repo/db';
 import Link from 'next/link';
 
+import { requireAdminPage } from '../lib/require-admin-page';
+
 export const dynamic = 'force-dynamic';
 
 const ReviewsPage = async () => {
+  requireAdminPage();
+
   const reviews = await prisma.review.findMany({
     orderBy: { createdAt: 'desc' },
     include: {
