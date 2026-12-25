@@ -2,6 +2,7 @@ import { VOUCHER_STATUSES, VOUCHER_TYPES, type VoucherStatus } from '@repo/core'
 import { type Prisma, prisma } from '@repo/db';
 import Link from 'next/link';
 
+import { requireAdminPage } from '../lib/require-admin-page';
 import CopyCodeButton from './components/CopyCodeButton';
 import {
   VoucherStatusBadge,
@@ -23,6 +24,8 @@ const VouchersPage = async ({
 }: {
   searchParams: { status?: string; type?: string };
 }) => {
+  requireAdminPage();
+
   const status = STATUS_FILTERS.find((s) => s === searchParams.status);
   const type = VOUCHER_TYPES.find((t) => t === searchParams.type);
   const now = new Date();

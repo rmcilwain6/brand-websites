@@ -3,6 +3,7 @@ import { prisma } from '@repo/db';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import CopyCodeButton from '../components/CopyCodeButton';
 import SendVoucherForm from '../components/SendVoucherForm';
 import VoucherEditor from '../components/VoucherEditor';
@@ -24,6 +25,8 @@ type BookingPayload = { preferredDate?: string };
 const isEmail = (v: string | null | undefined): v is string => !!v && /^\S+@\S+\.\S+$/.test(v);
 
 const VoucherDetailPage = async ({ params }: { params: { id: string } }) => {
+  requireAdminPage();
+
   const voucher = await prisma.voucher.findUnique({
     where: { id: params.id },
     include: {

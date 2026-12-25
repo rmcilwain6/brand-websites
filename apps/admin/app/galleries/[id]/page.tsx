@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import GalleryEditor from '../components/GalleryEditor';
 import { prisma } from '@repo/db';
 
 export const dynamic = 'force-dynamic';
 
 const GalleryDetailPage = async ({ params }: { params: { id: string } }) => {
+  requireAdminPage();
+
   const gallery = await prisma.gallery.findUnique({
     where: { id: params.id },
     include: {

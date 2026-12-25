@@ -2,11 +2,14 @@ import { prisma } from '@repo/db';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import ReviewEditor from '../components/ReviewEditor';
 
 export const dynamic = 'force-dynamic';
 
 const ReviewDetailPage = async ({ params }: { params: { id: string } }) => {
+  requireAdminPage();
+
   const [review, galleries, allImageAssets] = await Promise.all([
     prisma.review.findUnique({
       where: { id: params.id }

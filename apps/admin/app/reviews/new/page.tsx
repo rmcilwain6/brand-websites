@@ -1,11 +1,14 @@
 import { prisma } from '@repo/db';
 import Link from 'next/link';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import NewReviewForm from '../components/NewReviewForm';
 
 export const dynamic = 'force-dynamic';
 
 const NewReviewPage = async () => {
+  requireAdminPage();
+
   const galleries = await prisma.gallery.findMany({
     orderBy: { title: 'asc' },
     select: { id: true, title: true, slug: true }

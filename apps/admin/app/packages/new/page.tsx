@@ -1,8 +1,11 @@
 import Link from 'next/link';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import NewPackageForm from '../components/NewPackageForm';
 
 const NewPackagePage = () => {
+  requireAdminPage();
+
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-16">
       <header>

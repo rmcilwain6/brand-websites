@@ -3,11 +3,14 @@ import { notFound } from 'next/navigation';
 
 import { prisma } from '@repo/db';
 
+import { requireAdminPage } from '../../lib/require-admin-page';
 import PackageEditor from '../components/PackageEditor';
 
 export const dynamic = 'force-dynamic';
 
 const PackageDetailPage = async ({ params }: { params: { id: string } }) => {
+  requireAdminPage();
+
   const pkg = await prisma.package.findUnique({
     where: { id: params.id },
     include: {
