@@ -350,7 +350,7 @@ const PrivacyPage = () => (
       <p>
         If you&apos;re in a photo I&apos;ve shared publicly, on this website, on Instagram or
         anywhere else, and you&apos;d like it taken down, email {mailto}. You don&apos;t need to
-        give a reason. If the photo is of your child (under 18), I&apos;ll take it down as soon as
+        give a reason. If the photo is of your child (under 19), I&apos;ll take it down as soon as
         you ask.
       </p>
     </LegalSection>
