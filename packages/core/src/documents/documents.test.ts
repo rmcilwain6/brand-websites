@@ -179,6 +179,17 @@ describe('wording changed for one contract', () => {
     expect(contractProblems(details({ customDepositCents: 0 }), business)).toHaveLength(1);
   });
 
+  it('describes the preview gallery only when there is something to choose', () => {
+    const headings = (d: ContractDetails) =>
+      buildContractDocument(d, business).blocks.flatMap((b) =>
+        b.type === 'heading' ? b.text : []
+      );
+    expect(headings(details())).toContain('Preview Gallery');
+    const event = headings(details({ jobType: 'AS_IT_UNFOLDS' }));
+    expect(event).toContain('Final Gallery');
+    expect(event).not.toContain('Preview Gallery');
+  });
+
   it('will not send an emptied section', () => {
     expect(contractProblems(details({ customDeliverables: '' }), business)).toEqual([
       'Deliverables wording'

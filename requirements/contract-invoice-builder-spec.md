@@ -9,7 +9,7 @@ emails invoices by hand. Nothing here sends anything to a client.
   gifted. **Weddings are out** until they have their own package and contract.
 - Clauses are fixed text that switches on or off, plus a Special Terms box. No free editing of
   clauses.
-- Portfolio use is agreed by initialing a line. Blank means no.
+- Signing allows portfolio use. The client can opt out in writing before the session.
 - Passion Projects features are for people 19 and older.
 - Events with people under 19 add a clause and a printable parent consent form.
 - Invoices come in two parts: deposit, then balance with extra images.

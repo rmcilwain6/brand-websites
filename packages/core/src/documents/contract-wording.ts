@@ -110,6 +110,37 @@ const deliverables = (d: ContractDetails, b: string): DocumentBlock[] => [
   ...fromTyped(d.customDeliverables ?? standardDeliverables(d, b))
 ];
 
+/** The same for every contract: how Pixieset galleries are always set up. */
+const galleries = (d: ContractDetails, b: string): DocumentBlock[] => [
+  h2('Online Galleries'),
+  p(
+    `Images are delivered through private online galleries hosted by Pixieset. To open a gallery, the client enters their email address and a password that ${b} sets and sends to them. The number of days a gallery stays open is counted from the day its link is sent.`
+  ),
+  // Events get one finished gallery, with nothing to choose.
+  ...(isEvent(d)
+    ? []
+    : [
+        h3('Preview Gallery'),
+        p(
+          'The preview gallery is open for 14 days. It is only for viewing the images and marking favourites, and the client makes their selections before it closes.'
+        ),
+        p(
+          `Preview images may not be downloaded, screenshotted, or copied in any other way. Doing so breaks this agreement and infringes the copyright of ${b}.`
+        )
+      ]),
+  h3('Final Gallery'),
+  p(
+    'The final gallery is open for 30 days, and its images can be downloaded. The client may share the link and password with other people involved in the session or event. Those people may use the images for personal use, on the same terms as the client.'
+  ),
+  p(
+    'The client is encouraged to download the images to their own devices as soon as possible, and is responsible for keeping their own copies.'
+  ),
+  h3('After a Gallery Closes'),
+  p(
+    `The client may ask for access to a closed gallery. ${b} does not guarantee that the images will still be available, and is not responsible for images lost after the final gallery closes.`
+  )
+];
+
 const payment = (d: ContractDetails): DocumentBlock[] => {
   if (d.clauses.gifted) {
     return [
@@ -169,17 +200,16 @@ const usage = (d: ContractDetails, b: string): DocumentBlock[] => [
   ),
   h3('Portfolio and Promotion'),
   p(
-    `${b} asks to use images from the session in its portfolio, on its website, on social media, and in promotional materials. The client agrees to this by initialing here.`
+    `${b} may use images from the session in its portfolio, on its website, on social media, and in promotional materials. The client agrees to this by signing this agreement.`
   ),
-  { type: 'initials', label: 'Client initials' },
   p(
-    'A client who does not want images used this way leaves the line blank and says so in writing before the session. If the line is blank, the images are not used this way.'
+    'A client who does not want images used this way may say so in writing before the session, and the images will not be posted publicly or used in promotion. Email is enough, and nothing changes about the session or price.'
   ),
   p(
     'Images in which someone under 19 can be recognized are not used this way unless their parent or guardian has agreed in writing.'
   ),
   p(
-    'The client may ask later for a posted image to be taken down. The privacy policy at evrydayarchive.co/privacy explains how.'
+    'The client may ask later for a posted image to be taken down and the privacy policy at evrydayarchive.co/privacy explains how.'
   ),
   ...(d.clauses.aiRestriction
     ? [
@@ -203,7 +233,7 @@ const responsibility = (d: ContractDetails, b: string): DocumentBlock[] => [
     'The client is responsible for arriving on time, securing any necessary permissions for private locations, and communicating specific concerns, needs, or requests in advance.'
   ),
   p(
-    'The client will let others taking part know that they will be photographed and how the images may be used, and will pass on any request not to be photographed.'
+    'The client will let others taking part know that they will be photographed and how the images may be used, and will pass on any request not to be photographed or not to appear in promotion.'
   ),
   p(
     `${b} is not responsible for missed images due to late arrival, uncooperative participants, restricted access, or conditions beyond reasonable control.`
@@ -292,7 +322,7 @@ const featureSection = (d: ContractDetails, b: string): DocumentBlock[] => {
       `It will be published on evrydayarchive.co and shared on the ${b} Instagram account. Quotes and photos from it may also be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. It will not be used in paid advertising without the client's separate written permission.`
     ),
     p(
-      'This permission covers the feature even if the client did not initial the Portfolio and Promotion section of the agreement.'
+      'This permission covers the feature even if the client opted out under Portfolio and Promotion.'
     ),
     h3('Review Before Publishing'),
     ol([
@@ -360,6 +390,7 @@ export const buildContractDocument = (
       ),
       ...sessionDetails(d),
       ...deliverables(d, b),
+      ...galleries(d, b),
       ...payment(d),
       ...cancelling(d, b),
       ...usage(d, b),
