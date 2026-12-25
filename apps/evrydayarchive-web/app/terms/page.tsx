@@ -208,9 +208,9 @@ const TermsPage = () => (
           cropping, or using them for anything unlawful or defamatory.
         </li>
         <li>
-          <Term>I ask before sharing your photos.</Term> I only use them in my portfolio, on this
-          website, on social media or to promote the business if you agree by initialing that part
-          of your contract. Contracts signed before these terms took effect may work differently.
+          <Term>I may share photos from your session</Term> in my portfolio, on this website, on
+          social media and to promote the business. If you&apos;d rather I didn&apos;t, tell me in
+          writing before the session. You can also ask me to take a photo down later.
         </li>
         <li>
           <Term>Please keep the photos out of generative AI tools,</Term> unless your contract says
@@ -225,8 +225,11 @@ const TermsPage = () => (
         for how long galleries are kept.
       </p>
       <p>
-        Private gallery links and passwords are for you and the people you choose to share them
-        with. Please keep them to yourself otherwise.
+        Preview galleries are for choosing your favourites, and are open for 14 days. Please
+        don&apos;t download, screenshot or copy the photos in them. Final galleries are open for 30
+        days. You can download those photos, and share the link and password with other people
+        involved in your session or event. Please save your own copies as soon as you can, because I
+        can&apos;t promise the photos will be available after the gallery closes.
       </p>
     </LegalSection>
 

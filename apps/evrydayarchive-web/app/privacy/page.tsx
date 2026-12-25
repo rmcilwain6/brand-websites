@@ -283,7 +283,12 @@ const PrivacyPage = () => (
           form messages and voucher codes.
         </li>
         <li>
-          <Term>Cloudinary</Term> stores and serves the photos in client galleries and on the site.
+          <Term>Pixieset</Term> hosts the online galleries I use to deliver photos to clients. It
+          asks everyone who opens one for their email address, and I can see those addresses.
+        </li>
+        <li>
+          <Term>Cloudinary</Term> stores and serves the photos on this site, including its private
+          galleries.
         </li>
         <li>
           <Term>Meta</Term> runs Instagram, where Passion Projects features and some photos are
@@ -300,7 +305,8 @@ const PrivacyPage = () => (
       </LegalList>
       <p>
         Vercel, Neon, Resend, Cloudinary, Meta and Google are based in the United States, and my
-        database is hosted in the western United States. OpenSign doesn&apos;t say where it stores
+        database is hosted in the western United States. Pixieset is based in Vancouver, but may
+        store photos and email addresses outside Canada. OpenSign doesn&apos;t say where it stores
         signed documents, so contracts may also be stored outside Canada. That means your
         information may be stored or processed outside Canada, where it&apos;s subject to the laws
         of the country it&apos;s in, and authorities there may be able to access it.
@@ -313,16 +319,22 @@ const PrivacyPage = () => (
 
     <LegalSection id="photos" title="Photos and galleries">
       <p>
-        Your gallery is kept indefinitely, at my discretion, so you (and I) can go back to it. I
-        also keep the original files from each session on my own drives. If you&apos;d like your
-        gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
+        I deliver photos through Pixieset galleries, which need an email address and a password to
+        open. A preview gallery is open for 14 days and a final gallery for 30 days, so please
+        download your photos before it closes. Closing a gallery hides it, but doesn&apos;t delete
+        it: I may keep the photos in my Pixieset account and on my own drives afterwards. You can
+        ask me to reopen a gallery, but I can&apos;t promise the photos will still be there.
       </p>
       <p>
-        I only use photos from your session in my portfolio, on this website, on social media or to
-        promote the business if you agree by initialing that part of your session contract.
-        Contracts signed before this policy took effect may say I can use them unless you told me
-        otherwise. Either way, you can change your mind and ask me to take a photo down. For more on
-        how the photos can be used, see the{' '}
+        Galleries on this website are separate, and stay up indefinitely, at my discretion. If
+        you&apos;d like any gallery taken down or deleted, email {mailto} and I&apos;ll remove it.
+      </p>
+      <p>
+        Your session contract says I may use photos from your session in my portfolio, on this
+        website, on social media and to promote the business. If you&apos;d rather I didn&apos;t,
+        tell me in writing before the session and I won&apos;t. It doesn&apos;t change your session
+        or its price. You can also change your mind later and ask me to take a photo down. For more
+        on how the photos can be used, see the{' '}
         <Link href="/terms" className={linkCls}>
           terms of service
         </Link>
@@ -388,8 +400,13 @@ const PrivacyPage = () => (
           <Term>Passion Projects interview recordings:</Term> deleted within a year of the session.
         </li>
         <li>
-          <Term>Galleries:</Term> kept indefinitely, as described above, unless you ask me to remove
-          yours.
+          <Term>Pixieset galleries:</Term> open for 14 days (preview) or 30 days (final). I may keep
+          the photos, and the email addresses used to open the gallery, after it closes, unless you
+          ask me to delete them.
+        </li>
+        <li>
+          <Term>Galleries on this website:</Term> kept indefinitely, as described above, unless you
+          ask me to remove yours.
         </li>
       </LegalList>
       <p>
