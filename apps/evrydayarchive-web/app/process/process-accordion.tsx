@@ -99,8 +99,9 @@ const STEPS = [
         </p>
         <p>
           Your finished gallery will be delivered as a private online gallery within 7 to 10 days.
-          From there, it&apos;s yours. Download, print, share, keep. If you want help arranging
-          prints or albums, I&apos;m happy to point you in the right direction.
+          From there, it&apos;s yours to download, print, share and keep, under the licence in your
+          session agreement. If you want help arranging prints or albums, I&apos;m happy to point
+          you in the right direction.
         </p>
         <p>
           And if you come back for another session down the road, good. That&apos;s how this is
