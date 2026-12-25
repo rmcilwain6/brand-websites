@@ -2,15 +2,13 @@ import './globals.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { ThemeProvider } from './providers/theme-provider';
 import { SiteHeader } from './components/site-header';
 import { SiteFooter } from './components/site-footer';
 import { NavigationFeedback } from './components/navigation-feedback';
 import { PageFade } from './components/page-fade';
-import { MetaPixel } from './components/meta-pixel';
+import { SiteAnalytics } from './components/site-analytics';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -149,9 +147,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => {
           </div>
           {!isComingSoon && <SiteFooter />}
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
-        <MetaPixel />
+        <SiteAnalytics />
       </body>
     </html>
   );

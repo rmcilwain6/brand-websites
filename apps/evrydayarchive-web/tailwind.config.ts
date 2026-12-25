@@ -73,8 +73,6 @@ const config: Config = {
         // wipe-in-right: new content reveals from right → left (moving to a lower tab index).
         'wipe-in-left': 'wipeInLeft 160ms ease-out both',
         'wipe-in-right': 'wipeInRight 160ms ease-out both',
-        // Waitlist loading indicator — three dots staggered via animationDelay
-        'bounce-dot': 'bounceDot 1.2s ease-in-out infinite',
         // Archive carousel — directional slide-in for the incoming set of frames
         'carousel-in-right': 'carouselInRight 240ms cubic-bezier(0.16, 1, 0.3, 1) both',
         'carousel-in-left': 'carouselInLeft 240ms cubic-bezier(0.16, 1, 0.3, 1) both'
@@ -131,10 +129,6 @@ const config: Config = {
         galleryWarm: {
           '0%': { backgroundColor: 'var(--color-canvas)' },
           '100%': { backgroundColor: 'var(--color-sun)' }
-        },
-        bounceDot: {
-          '0%, 60%, 100%': { transform: 'translateY(0)' },
-          '30%': { transform: 'translateY(-5px)' }
         },
         carouselInRight: {
           '0%': { opacity: '0', transform: 'translateX(48px)' },

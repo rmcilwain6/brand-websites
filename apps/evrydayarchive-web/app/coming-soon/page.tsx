@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Frame } from '../components/frame';
-import { WaitlistForm } from './waitlist-form';
 import { RotatingText } from './rotating-text';
 import { FrameInterior, FrameLabel } from './frame-pieces';
 import { ComingSoonDesktop } from './coming-soon-desktop';
@@ -8,8 +7,7 @@ import { FRAME_POOL } from './frames-data';
 
 export const metadata: Metadata = {
   title: 'Coming Soon | Evryday Archive Co',
-  description:
-    'Evryday Archive Co is almost here. Join the waitlist and be the first to know when we launch.'
+  description: 'Evryday Archive Co is almost here.'
 };
 
 // Plain <img> — Next.js <Image> does not serve SVGs without unoptimized={true}.
@@ -83,18 +81,6 @@ export default function ComingSoonPage() {
             <div style={{ marginTop: 'clamp(0.75rem, 2.5vh, 1.5rem)' }}>
               <RotatingText />
             </div>
-          </div>
-
-          {/* Waitlist form — arrives after content settles */}
-          <div
-            className="animate-fade-up"
-            style={{
-              animationDelay: '580ms',
-              animationDuration: '550ms',
-              paddingBottom: 'clamp(1.75rem, 5.5vh, 3rem)'
-            }}
-          >
-            <WaitlistForm />
           </div>
         </section>
 
