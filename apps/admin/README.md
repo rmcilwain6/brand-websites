@@ -40,6 +40,7 @@ Single-password session auth. Login at `/login`, logout via the sidebar. Session
 | Galleries          | `/galleries` | Live — full CRUD, Cloudinary image upload, cover image selection, publish/unpublish |
 | Packages           | `/packages`  | Live — CRUD with per-package modifiers                                              |
 | Reviews            | `/reviews`   | Live — CRUD, linked to galleries, displayed on public site                          |
+| Invoices           | `/invoices`  | Live — drafts, numbering on issue, payments, void, duplicate, CSV export by year    |
 | Availability slots | —            | Not built — needed before `/book` can show available dates                          |
 | Booking requests   | —            | Not built — needed to view and respond to incoming booking requests                 |
 | Inquiries          | —            | Not built — needed to view and respond to inquiry form submissions                  |
