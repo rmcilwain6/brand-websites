@@ -128,16 +128,16 @@ const paths = (items: readonly LogoPath[]) =>
   items.map(({ d, fill }) => <Path key={d} d={d} fill={fill} />);
 
 const Logo = () => (
-  <Svg viewBox="47 27 381 301" style={{ width: 92, height: 72.7 }}>
+  <Svg viewBox="62.5 71 731 221" style={{ width: 165, height: 49.9 }}>
     <Defs>
       <ClipPath id="camera">
-        <Rect x={47} y={83.19} width={381} height={136.19} />
+        <Rect x={62.5} y={127.19} width={381} height={136.19} />
       </ClipPath>
     </Defs>
     {paths(LOGO_CAMERA)}
     <G clipPath="url(#camera)">
-      <Circle cx={237.024} cy={187.476} r={83.34} fill="#F06F42" />
-      <Circle cx={237.06} cy={187.51} r={67.147} fill="#F3EDE2" />
+      <Circle cx={252.524} cy={231.476} r={83.34} fill="#F06F42" />
+      <Circle cx={252.56} cy={231.51} r={67.147} fill="#F3EDE2" />
     </G>
     {paths(LOGO_DETAIL)}
   </Svg>
