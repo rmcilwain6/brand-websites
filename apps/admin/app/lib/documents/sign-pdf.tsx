@@ -33,16 +33,20 @@ export const renderSignPdf = async (
   options: { draft: boolean; void?: boolean }
 ): Promise<Buffer> => {
   registerFonts();
+  // Long event and organizer names get less space around them, to stay on one page.
+  const long = sign.intro.length > 240;
   return renderToBuffer(
     (
       <PdfDocument title={sign.heading}>
         <Page size="LETTER" style={styles.page}>
           <StampMarks stamp={stampFor(options)} />
           <Logo width={150} />
-          <Text style={styles.heading}>{clean(sign.heading)}</Text>
+          <Text style={long ? [styles.heading, { marginTop: 56 }] : styles.heading}>
+            {clean(sign.heading)}
+          </Text>
           <View style={styles.rule} />
           {[sign.intro, ...sign.notes].map((text) => (
-            <Text key={text} style={styles.text}>
+            <Text key={text} style={long ? [styles.text, { fontSize: 13 }] : styles.text}>
               {clean(text)}
             </Text>
           ))}
