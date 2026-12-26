@@ -125,8 +125,9 @@ const TermsPage = () => (
         and deposit process applies. Applying to be featured doesn&apos;t guarantee a feature.
         Features are chosen for variety, and you&apos;ll be photographed either way. If you&apos;re
         featured, the session includes an audio-only interview and a written feature published on
-        this website and shared on Instagram. Nothing goes live until you&apos;ve read it and said
-        yes. Features are for people 19 and older. The details are in your contract.
+        this website and shared on Instagram. It may also appear in print later. Nothing goes live
+        until you&apos;ve read it and said yes, and after that it&apos;s meant to stay up. Features
+        are for people 19 and older. The details are in your contract.
       </p>
     </LegalSection>
 
@@ -210,7 +211,8 @@ const TermsPage = () => (
         <li>
           <Term>I may share photos from your session</Term> in my portfolio, on this website, on
           social media and to promote the business. If you&apos;d rather I didn&apos;t, tell me in
-          writing before the session. You can also ask me to take a photo down later.
+          writing before the session. You can also ask me to take a photo down later. Passion
+          Projects features have their own terms in your contract.
         </li>
         <li>
           <Term>Please keep the photos out of generative AI tools,</Term> unless your contract says

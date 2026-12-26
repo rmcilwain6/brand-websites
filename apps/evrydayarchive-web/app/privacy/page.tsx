@@ -127,10 +127,11 @@ const PrivacyPage = () => (
       <p>
         If you&apos;re featured, the session includes an interview that I record as audio only (no
         video), and I write a feature built around what you tell me. You read the feature before it
-        goes live. It&apos;s published on this website and shared on Instagram. The audio recording
-        is stored in my Google Workspace account and deleted within a year of the session. I turn it
-        into text with software on my own device, and don&apos;t send it to a transcription service.
-        Features are for people 19 and older.
+        goes live. It&apos;s published on this website and shared on Instagram, and may later appear
+        in print. The audio recording is stored in my Google Workspace account and deleted within a
+        year after the feature is published, or once it&apos;s clear it won&apos;t go ahead. I turn
+        it into text with software on my own device, and don&apos;t send it to a transcription
+        service. Features are for people 19 and older.
       </p>
 
       <LegalSubheading>Contact form</LegalSubheading>
@@ -333,8 +334,9 @@ const PrivacyPage = () => (
         Your session contract says I may use photos from your session in my portfolio, on this
         website, on social media and to promote the business. If you&apos;d rather I didn&apos;t,
         tell me in writing before the session and I won&apos;t. It doesn&apos;t change your session
-        or its price. You can also change your mind later and ask me to take a photo down. For more
-        on how the photos can be used, see the{' '}
+        or its price. You can also change your mind later and ask me to take a photo down. Published
+        Passion Projects features work differently, as described below. For more on how the photos
+        can be used, see the{' '}
         <Link href="/terms" className={linkCls}>
           terms of service
         </Link>
@@ -366,10 +368,13 @@ const PrivacyPage = () => (
 
     <LegalSection id="features" title="Published features">
       <p>
-        If you&apos;re in a Passion Projects feature, I&apos;ll correct mistakes you point out and
-        take down photos of you if you ask. If you want the story itself changed or removed, email{' '}
-        {mailto} and we&apos;ll talk it through. I can&apos;t recall copies other people have saved
-        or shared. This doesn&apos;t limit your rights under BC privacy law.
+        If a Passion Projects feature is about you, you read it and approve it before it&apos;s
+        published. After that, it&apos;s meant to stay published long term, and it may also appear
+        in print. I&apos;ll still correct mistakes you point out, and take down social media posts
+        that show you if you ask. If there&apos;s a serious reason to change or remove part of a
+        feature, such as someone&apos;s safety, email {mailto} and I&apos;ll consider it. I
+        can&apos;t recall printed copies, or copies other people have saved or shared. This
+        doesn&apos;t limit your rights under BC privacy law.
       </p>
     </LegalSection>
 
@@ -397,7 +402,8 @@ const PrivacyPage = () => (
           <Term>Private gallery access logs:</Term> kept for up to 12 months.
         </li>
         <li>
-          <Term>Passion Projects interview recordings:</Term> deleted within a year of the session.
+          <Term>Passion Projects interview recordings:</Term> deleted within a year after the
+          feature is published, or once it&apos;s clear the feature won&apos;t go ahead.
         </li>
         <li>
           <Term>Pixieset galleries:</Term> open for 14 days (preview) or 30 days (final). I may keep

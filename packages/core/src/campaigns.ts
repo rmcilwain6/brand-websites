@@ -20,7 +20,7 @@ export const CAMPAIGN = {
   copy: {
     apply: 'Apply to be featured in Passion Projects',
     disclaimer:
-      "Featured sessions include an interview while we shoot, recorded as audio only (no video), and a written feature on the website, shared on Instagram. I write it, built around what you tell me, and you get to read it before it goes live. Features are for people 19 and older. They're chosen for variety, and you'll be photographed either way.",
+      "Featured sessions include an interview while we shoot, recorded as audio only (no video), and a written feature on the website, shared on Instagram. I write it, built around what you tell me, and you get to read it before it goes live. Once you approve it, it stays up, and it may appear in print later. Features are for people 19 and older. They're chosen for variety, and you'll be photographed either way.",
     acknowledgement:
       "I'm 19 or older, and I understand what a featured session involves, including the audio recording of our interview and the published written feature.",
     whatHappensNext:
