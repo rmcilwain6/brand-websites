@@ -510,7 +510,7 @@ export const buildGuestConsentDocument = (
 ): DocumentModel => {
   const b = business.businessName;
   return {
-    title: 'Photo Consent (19 and Older)',
+    title: 'Photo Consent',
     blocks: [
       p(
         `${b} (${business.legalName}) is photographing this event and will share the photos with the organizer.`
