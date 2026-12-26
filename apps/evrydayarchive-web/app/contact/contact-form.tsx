@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import { FormLegalNote } from '../components/form-legal-note';
 import { LocationPicker } from '../components/location-picker';
 import type { CoreLocation } from '../components/location-picker';
 
@@ -173,6 +174,7 @@ export const ContactForm = () => {
       >
         {state === 'submitting' ? 'Sending…' : 'Send message'}
       </button>
+      <FormLegalNote className="-mt-3" />
     </form>
   );
 };

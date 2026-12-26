@@ -11,6 +11,26 @@ const NAV = [
   { href: '/faq', label: 'FAQ' }
 ];
 
+const LEGAL = [
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/terms', label: 'Terms' }
+];
+
+/** In the copyright bar rather than the footer nav, which is hidden on phones. */
+const LegalLinks = () => (
+  <nav aria-label="Legal" className="flex items-center gap-4">
+    {LEGAL.map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        className="text-xs text-ink-faint transition-colors duration-fast hover:text-ink"
+      >
+        {link.label}
+      </Link>
+    ))}
+  </nav>
+);
+
 export const SiteFooter = () => {
   const year = new Date().getFullYear();
 
@@ -136,12 +156,16 @@ export const SiteFooter = () => {
             <p className="text-xs text-ink-faint">© {year} Evryday Archive Co.</p>
             <FooterCredits />
           </div>
-          <p className="mt-3 text-xs text-ink-faint md:hidden">Site by Reed McIlwain</p>
+          <div className="mt-3 flex items-center justify-between md:hidden">
+            <p className="text-xs text-ink-faint">Site by Reed McIlwain</p>
+            <LegalLinks />
+          </div>
           {/* Desktop: single row, three columns */}
           <div className="hidden md:grid md:grid-cols-[1fr_auto_1fr] md:items-center">
             <p className="text-xs text-ink-faint">© {year} Evryday Archive Co.</p>
             <p className="text-xs text-ink-faint">Site by Reed McIlwain</p>
-            <div className="flex justify-end">
+            <div className="flex items-center justify-end gap-5">
+              <LegalLinks />
               <FooterCredits />
             </div>
           </div>
