@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { CAMPAIGN } from '../campaigns';
 import type { BusinessProfile } from './business';
 
 /**
@@ -71,6 +72,8 @@ export const ContractDetailsSchema = z.object({
   specialTerms: text(4000),
   feature: z
     .object({
+      /** Which edition of Passion Projects this is for. */
+      edition: z.string().trim().max(100).default(CAMPAIGN.season),
       nameAsShown: text(200),
       links: text(500),
       leaveOut: text(1000),
@@ -172,6 +175,7 @@ export const contractProblems = (
     }
   }
   if (details.clauses.passionProjects) {
+    need(details.feature.edition, 'Edition of Passion Projects');
     need(details.feature.nameAsShown, 'Name to show in the feature');
   }
   if (details.clauses.minorsEvent) {

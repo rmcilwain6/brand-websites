@@ -305,6 +305,12 @@ const ContractFields = ({ details, businessName, onChange, onInvalid }: Props) =
       {clauses.passionProjects && (
         <Section title="Passion Projects details">
           <TextField
+            label="Edition"
+            value={feature.edition}
+            onChange={(edition) => setFeature({ edition })}
+            maxLength={100}
+          />
+          <TextField
             label="Name to show in the feature"
             value={feature.nameAsShown}
             onChange={(nameAsShown) => setFeature({ nameAsShown })}

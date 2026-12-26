@@ -293,11 +293,12 @@ const featureSection = (d: ContractDetails, b: string): DocumentBlock[] => {
     pageBreak,
     h2('Passion Projects Feature'),
     p(
-      "This section is part of the Session Agreement and applies because the client has been chosen to be featured in Passion Projects. The session itself, its price, and the client's images are covered by the rest of the agreement and don't depend on the feature."
+      "This section is part of the Session Agreement and applies because the client has been chosen to be featured in Passion Projects. The session itself, its price, and the client's images are covered by the rest of the agreement and don't depend on the feature. The client receives their images through the usual process of preview gallery, selections, final editing, and delivery. The feature is separate, comes later, and does not hold up the images."
     ),
     {
       type: 'details',
       rows: [
+        ['Edition', blank(f.edition)],
         ['Name as it will appear', blank(f.nameAsShown)],
         ['Links to include', none(f.links)],
         ['Topics or details to leave out', none(f.leaveOut)],
@@ -312,33 +313,45 @@ const featureSection = (d: ContractDetails, b: string): DocumentBlock[] => {
       `The recording is used to write the feature. It will not be published, in whole or in part, without the client's separate written permission. It is turned into text with software running on ${b}'s own device, and is not sent to an outside transcription service.`
     ),
     p(
-      'The recording is deleted within one year of the session, or earlier if the client asks. If the client asks before the feature is written, the feature may not go ahead.'
+      'The recording is deleted within one year after the feature is published, or once it is clear the feature will not go ahead.'
     ),
     h3('The Feature'),
     p(
       'The feature is a written story about the client and their work, by Reed McIlwain in his own voice, with quotes from the interview and photos from the session. There is no charge for it, and the client is not paid for it.'
     ),
     p(
+      "The feature is a piece of creative and editorial writing. It reflects the writer's own observations and point of view, and is not a promotional piece for the client."
+    ),
+    p(
+      `The feature is part of an edition of Passion Projects. ${b} decides when each feature is written and published, the order they appear in, and how the edition is presented. Features take time to write, and no publishing date is promised.`
+    ),
+    p(
+      'The feature uses only images the client selected from the preview gallery, so the client should make their selections with that in mind.'
+    ),
+    p(
       `It will be published on evrydayarchive.co and shared on the ${b} Instagram account. Quotes and photos from it may also be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. It will not be used in paid advertising without the client's separate written permission.`
     ),
     p(
-      'This permission covers the feature even if the client opted out under Portfolio and Promotion.'
+      `The feature may also be included in printed or collected versions of Passion Projects, such as a zine, book, or exhibition, including ones that are sold. The client's approval covers these too, and the client is not paid for them. ${b} may shorten the feature or change its layout to fit, but will not change the meaning of the client's words without their approval.`
+    ),
+    p(
+      'This permission covers the feature even if the client opted out under Portfolio and Promotion. Once published, the feature follows the terms below instead of the take-down terms in that section.'
     ),
     h3('Review Before Publishing'),
     ol([
       `${b} sends the client a private preview of the text and photos.`,
       'The client has 7 days to reply, and may ask for more time.',
-      "Factual errors will be corrected. Quotes that misstate what the client meant will be fixed or removed, and any photo the client isn't comfortable with will be left out.",
-      `Other changes are welcome as suggestions. ${b} has the final say on style and wording.`,
-      'Nothing is published until the client approves the preview in writing. Email is enough. No reply is not approval.'
+      `Factual errors will be corrected. If the client feels they have been misquoted or mischaracterized, ${b} will work with them on light edits.`,
+      `Beyond that, the story, its tone, and its point of view belong to the writer, and ${b} has the final say on them.`,
+      'The client then approves the feature or declines it. Nothing is published until they approve it in writing. Email is enough. No reply is not approval.'
     ]),
     p('Instagram posts will use only photos and quotes from the approved feature.'),
-    h3('Changing Your Mind'),
+    h3('Before and After Approval'),
     p(
-      'Before publishing, the client may withdraw from the feature at any time, for any reason. The session, images, and price stay the same.'
+      'Before approving the feature, the client may withdraw from the feature at any time, for any reason. The session, images, and price stay the same.'
     ),
     p(
-      `After publishing, ${b} will correct factual errors the client points out, and will take down photos of the client if the client asks. Requests to change or remove the story itself are considered case by case. Copies that other people have saved, shared, or indexed can't be recalled.`
+      `Once approved, the feature is a lasting part of ${b}'s work. Its text and photos may stay published, online and in print, for as long as ${b} chooses, and the client agrees not to withdraw that permission. ${b} will still correct factual errors the client points out, and will take down social media posts about the feature that show the client if they ask. If there is a serious reason to change or remove part of the feature, such as someone's safety, ${b} will consider it in good faith and make the final decision. Printed copies, and copies that other people have saved, shared, or indexed, can't be recalled.`
     ),
     p("Nothing here limits the client's rights under British Columbia's privacy law."),
     p(
@@ -423,7 +436,7 @@ export const buildContractDocument = (
             {
               type: 'initials' as const,
               label:
-                'I agree to my name, words, and photos being published as described, after I approve the preview'
+                'I agree to my name, words, and photos being published as described, after I approve the preview, and staying published long term, online and in print'
             }
           ]
         : []),
@@ -448,10 +461,10 @@ export const buildFeatureReleaseDocument = (
     title: 'Passion Projects Release',
     blocks: [
       p(
-        `I agree to be photographed, recorded as audio, and named in a Passion Projects feature about ${blank(d.feature.nameAsShown || d.clientName)}. The feature will be published on evrydayarchive.co and shared on Instagram, and may be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. The recording itself won't be published.`
+        `I agree to be photographed, recorded as audio, and named in a Passion Projects feature about ${blank(d.feature.nameAsShown || d.clientName)}. The feature will be published on evrydayarchive.co and shared on Instagram, may be included in printed or collected versions of Passion Projects, including ones that are sold, and may be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. The recording itself won't be published.`
       ),
       p(
-        `I can ask to see the parts about me before they're published. After that, I can ask for photos of me to be taken down at any time by emailing ${business.email}. I am 19 or older.`
+        `I can ask to see the parts about me before they're published. After that, the feature may stay published long term. I can ask for factual errors about me to be corrected, or for social media posts that show me to be taken down, by emailing ${business.email}. I am 19 or older.`
       ),
       { type: 'signatures', parties: [{ party: 'Person featured', name: '' }] }
     ]
