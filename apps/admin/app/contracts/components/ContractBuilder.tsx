@@ -159,7 +159,8 @@ const ContractBuilder = ({ contractId, initialDetails, updatedAt, business, head
   return (
     <div className="xl:flex xl:h-screen">
       <div className="min-w-0 xl:flex xl:w-1/2 xl:flex-col">
-        <div className="flex flex-col gap-6 px-4 pb-40 pt-8 sm:px-6 xl:flex-1 xl:overflow-y-auto xl:pb-8">
+        {/* Relative, so visually hidden labels scroll in here instead of stretching the page. */}
+        <div className="relative flex flex-col gap-6 px-4 pb-40 pt-8 sm:px-6 xl:flex-1 xl:overflow-y-auto xl:pb-8">
           {header}
 
           <Missing problems={problems} hasInvalid={hasInvalid} hasBusiness={!!business} />
