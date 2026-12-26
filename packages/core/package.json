@@ -6,6 +6,11 @@
   "exports": {
     ".": "./src/index.ts",
     "./campaigns": "./src/campaigns.ts",
+    "./documents/business": "./src/documents/business.ts",
+    "./documents/contract": "./src/documents/contract.ts",
+    "./documents/contract-wording": "./src/documents/contract-wording.ts",
+    "./documents/invoice": "./src/documents/invoice.ts",
+    "./documents/money": "./src/documents/money.ts",
     "./pricing": "./src/pricing.ts",
     "./referrals": "./src/referrals.ts",
     "./vouchers": "./src/vouchers.ts"

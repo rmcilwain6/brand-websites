@@ -5,7 +5,8 @@ import type { ApiError } from './types';
 
 export const parseJson = async <T>(
   req: Request,
-  schema: z.ZodSchema<T>
+  // Input left open so T is the parsed type, with defaults and transforms applied.
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>
 ): Promise<{ ok: true; data: T } | { ok: false; error: ApiError }> => {
   let body: unknown;
 
