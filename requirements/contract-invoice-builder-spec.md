@@ -28,7 +28,7 @@ emails invoices by hand. Nothing here sends anything to a client.
 | `invoice.ts`          | Lines, totals, numbering, deposit and balance lines, `invoiceProblems`   |
 | `model.ts`            | `DocumentModel`: a finished document as data, which the PDF code draws   |
 
-The contract wording is a draft until Reed approves it. Don't reword it while building.
+Reed approved the contract wording on December 25, 2026. Check with him before changing it.
 
 ## Rules
 

@@ -10,7 +10,7 @@ import { formatCents, formatDateOnly } from './money';
  * changes; contracts already sent keep the text they were sent with. If a change affects what the
  * website says, update /terms, /privacy and CAMPAIGN.copy to match.
  *
- * Version 1 is a draft awaiting Reed's approval.
+ * Version 1 was approved by Reed on December 25, 2026.
  */
 export const CONTRACT_WORDING_VERSION = 1;
 
@@ -422,9 +422,6 @@ export const buildContractDocument = (
       h2('Confirmation & Signatures'),
       p(
         'By signing below, both parties confirm their understanding of and agreement with the details outlined in this agreement. The client confirms they had the chance to read it in full before signing. A signed copy will be emailed to the client.'
-      ),
-      p(
-        'The person signing must be 19 or older. For a session with someone younger, a parent or guardian signs as the client.'
       ),
       ...(featured
         ? [

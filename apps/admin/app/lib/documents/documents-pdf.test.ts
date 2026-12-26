@@ -85,8 +85,8 @@ describe('renderDocumentPdf', () => {
     const lines = linesToSign(short.at(-1)!);
     expect(lines).toEqual(
       expect.arrayContaining([
-        [64, 148, 241.1],
-        [64, 148, 285.9],
+        [64, 148, 202.6],
+        [64, 148, 247.4],
         [64, 290, 480]
       ])
     );
