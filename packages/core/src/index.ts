@@ -1,5 +1,6 @@
 export * from './api';
 export * from './campaigns';
+export * from './documents';
 export * from './env';
 export * from './pricing';
 export * from './referrals';
