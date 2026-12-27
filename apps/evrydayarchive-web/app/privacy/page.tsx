@@ -56,6 +56,8 @@ const PrivacyPage = () => (
       </>,
       <>
         If you&apos;re in a photo I&apos;ve shared and want it taken down, for any reason, just ask.
+        The one exception is a published Passion Projects feature, which its subject approves first
+        and which is meant to stay up.
       </>
     ]}
   >
@@ -352,8 +354,13 @@ const PrivacyPage = () => (
       <p>
         If you&apos;re in a photo I&apos;ve shared publicly, on this website, on Instagram or
         anywhere else, and you&apos;d like it taken down, email {mailto}. You don&apos;t need to
-        give a reason. If the photo is of your child (under 19), I&apos;ll take it down as soon as
-        you ask.
+        give a reason. Photos in a published Passion Projects feature are covered under{' '}
+        <a href="#features" className={linkCls}>
+          {' '}
+          Published features{' '}
+        </a>{' '}
+        instead. If the photo is of your child (under 19), I&apos;ll take it down as soon as you
+        ask.
       </p>
     </LegalSection>
 

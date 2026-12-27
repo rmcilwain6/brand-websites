@@ -265,9 +265,9 @@ const TermsPage = () => (
           technical failure, the most I&apos;m responsible for is a refund of what you&apos;ve paid.
         </li>
         <li>
-          I&apos;m not responsible for injury, loss or damage during a session, unless it&apos;s
-          caused by my own negligence, or for things outside my control, such as weather or other
-          people getting in the way.
+          I&apos;m not responsible for things outside my control, such as weather or other people
+          getting in the way. I&apos;m responsible for injury, loss or damage during a session only
+          if my own negligence caused it.
         </li>
         <li>
           I&apos;m not responsible for missed images caused by late arrival, uncooperative
