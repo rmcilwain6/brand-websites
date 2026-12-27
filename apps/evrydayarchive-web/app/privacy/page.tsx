@@ -356,8 +356,7 @@ const PrivacyPage = () => (
         anywhere else, and you&apos;d like it taken down, email {mailto}. You don&apos;t need to
         give a reason. Photos in a published Passion Projects feature are covered under{' '}
         <a href="#features" className={linkCls}>
-          {' '}
-          Published features{' '}
+          Published features
         </a>{' '}
         instead. If the photo is of your child (under 19), I&apos;ll take it down as soon as you
         ask.
