@@ -10,7 +10,7 @@ import { formatCents, formatDateOnly } from './money';
  * changes; contracts already sent keep the text they were sent with. If a change affects what the
  * website says, update /terms, /privacy and CAMPAIGN.copy to match.
  *
- * Version 1 is a draft awaiting Reed's approval.
+ * Version 1 was approved by Reed on December 25, 2026.
  */
 export const CONTRACT_WORDING_VERSION = 1;
 
@@ -47,34 +47,99 @@ const sessionDetails = (d: ContractDetails): DocumentBlock[] => [
   }
 ];
 
-const deliverables = (d: ContractDetails, b: string): DocumentBlock[] => {
-  const { gifted } = d.clauses;
-  if (isEvent(d)) {
-    return [
-      h2('Deliverables'),
-      p(
-        `Coverage will be delivered as a single edited gallery. Image selection is at the discretion of ${b}, and reflects the length and pace of the event. The estimated number of images is ${count(d.imageCount)}.`
-      ),
-      p(
-        'Editing for events is lighter than for portrait sessions, to keep the candid quality of the work.'
-      ),
-      p(
-        `The final gallery will be delivered within 7 days of the event${gifted ? '' : ', once full payment has been received'}. It is the complete set of selected images, and additional images are not offered.`
-      )
-    ];
+/** Wording typed in the builder: blank lines separate paragraphs, and "- " starts a bullet. */
+const fromTyped = (typed: string): DocumentBlock[] => {
+  const blocks: DocumentBlock[] = [];
+  let lines: string[] = [];
+  let bullets: string[] = [];
+  const endParagraph = () => {
+    if (lines.length > 0) blocks.push(p(lines.join('\n')));
+    lines = [];
+  };
+  const endList = () => {
+    if (bullets.length > 0) blocks.push(ul(bullets));
+    bullets = [];
+  };
+  for (const line of typed.split(/\r?\n/).map((l) => l.trim())) {
+    const bullet = /^[-•]\s+(.+)$/.exec(line);
+    if (bullet) {
+      endParagraph();
+      bullets.push(bullet[1]);
+    } else {
+      endList();
+      if (line) lines.push(line);
+      else endParagraph();
+    }
   }
-  return [
-    h2('Deliverables'),
-    p(`The session includes up to ${count(d.imageCount)} finished and edited images.`),
-    p(
-      `Within 5 days of the session, the client will receive a preview gallery of lightly edited images. From this gallery, the client may select up to ${count(d.imageCount)} images for final editing. Additional images may be purchased at ${formatCents(d.extraImageCents)} per image.`
-    ),
-    p(
-      `Final, fully edited images will be delivered via an online gallery within 7 to 10 days after final selections are made${gifted ? '' : ' and final payment has been received'}.`
-    ),
-    p(`Editing style is at the discretion of ${b}.`)
-  ];
+  endParagraph();
+  endList();
+  return blocks;
 };
+
+/** What the Deliverables section says unless it's rewritten for one contract. */
+export const standardDeliverables = (d: ContractDetails, b: string): string => {
+  const { gifted } = d.clauses;
+  const paragraphs = isEvent(d)
+    ? [
+        `Coverage will be delivered as a single edited gallery. Image selection is at the discretion of ${b}, and reflects the length and pace of the event. The estimated number of images is ${count(d.imageCount)}.`,
+        'Editing for events is lighter than for portrait sessions, to keep the candid quality of the work.',
+        `The final gallery will be delivered within 7 days of the event${gifted ? '' : ', once full payment has been received'}. It is the complete set of selected images, and additional images are not offered.`
+      ]
+    : [
+        `The session includes up to ${count(d.imageCount)} finished and edited images.`,
+        `Within 5 days of the session, the client will receive a preview gallery of lightly edited images. From this gallery, the client may select up to ${count(d.imageCount)} images for final editing. Additional images may be purchased at ${formatCents(d.extraImageCents)} per image.`,
+        `Final, fully edited images will be delivered via an online gallery within 7 to 10 days after final selections are made${gifted ? '' : ' and final payment has been received'}.`,
+        `Editing style is at the discretion of ${b}.`
+      ];
+  return paragraphs.join('\n\n');
+};
+
+/** What the Payment section says under the prices, unless it's rewritten for one contract. */
+export const standardPaymentTerms = (d: ContractDetails): string =>
+  [
+    d.clauses.deposit
+      ? 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed and the deposit is received. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
+      : 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed. No deposit is required, and the full amount is due before the final gallery is delivered. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.',
+    isEvent(d)
+      ? 'No other charge applies unless the client agrees to it in writing first.'
+      : 'Additional images chosen from the preview gallery are added to the balance. Images purchased after delivery may be invoiced separately. No other charge applies unless the client agrees to it in writing first.'
+  ].join('\n\n');
+
+const deliverables = (d: ContractDetails, b: string): DocumentBlock[] => [
+  h2('Deliverables'),
+  ...fromTyped(d.customDeliverables ?? standardDeliverables(d, b))
+];
+
+/** The same for every contract: how Pixieset galleries are always set up. */
+const galleries = (d: ContractDetails, b: string): DocumentBlock[] => [
+  h2('Online Galleries'),
+  p(
+    `Images are delivered through private online galleries hosted by Pixieset. To open a gallery, the client enters their email address and a password that ${b} sets and sends to them. The number of days a gallery stays open is counted from the day its link is sent.`
+  ),
+  // Events get one finished gallery, with nothing to choose.
+  ...(isEvent(d)
+    ? []
+    : [
+        h3('Preview Gallery'),
+        p(
+          'The preview gallery is open for 14 days. It is only for viewing the images and marking favourites. Final editing starts once the client has made their selections. If they have not done so by the time the gallery closes, editing and delivery wait until they have, and the gallery can be reopened for them to choose.'
+        ),
+        p(
+          `Preview images may not be downloaded, screenshotted, or copied in any other way. Doing so breaks this agreement and infringes the copyright of ${b}.`
+        )
+      ]),
+  h3('Final Gallery'),
+  p(
+    'The final gallery is open for 30 days, and its images can be downloaded. The client may share the link and password with other people involved in the session or event. Those people may use the images for personal use, on the same terms as the client.'
+  ),
+  p(
+    'The client is encouraged to download the images to their own devices as soon as possible, and is responsible for keeping their own copies.'
+  ),
+  h3('After a Gallery Closes'),
+  p(
+    `The client may ask for access to a closed gallery. ${b} does not guarantee that the images will still be available, and is not responsible for images lost after the final gallery closes.`
+  )
+];
 
 const payment = (d: ContractDetails): DocumentBlock[] => {
   if (d.clauses.gifted) {
@@ -90,26 +155,20 @@ const payment = (d: ContractDetails): DocumentBlock[] => {
   if (t.discountCents > 0) rows.push([d.discount.label, formatCents(-t.discountCents)]);
   rows.push(['Total', formatCents(t.totalCents)]);
   if (d.clauses.deposit) {
-    rows.push(['Deposit (50%), due at booking', formatCents(t.depositCents)]);
-    rows.push(['Balance, due before final gallery delivery', formatCents(t.balanceCents)]);
+    // Rewritten terms say when each part is due, so the rows don't.
+    const due = d.customPaymentTerms === null;
+    const share = d.customDepositCents === null ? ' (50%)' : '';
+    rows.push([`Deposit${share}${due ? ', due at booking' : ''}`, formatCents(t.depositCents)]);
+    rows.push([
+      `Balance${due ? ', due before final gallery delivery' : ''}`,
+      formatCents(t.balanceCents)
+    ]);
   }
-  const blocks: DocumentBlock[] = [
+  return [
     h2('Payment'),
     { type: 'amounts', rows, totalRows: d.clauses.deposit ? 3 : 1 },
-    p(
-      d.clauses.deposit
-        ? 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed and the deposit is received. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
-        : 'Prices are in Canadian dollars. The session date is confirmed once this agreement is signed. No deposit is required, and the full amount is due before the final gallery is delivered. GST is not charged. Payment may be provided via e-transfer, cash, or cheque.'
-    )
+    ...fromTyped(d.customPaymentTerms ?? standardPaymentTerms(d))
   ];
-  blocks.push(
-    p(
-      isEvent(d)
-        ? 'No other charge applies unless the client agrees to it in writing first.'
-        : 'Additional images chosen from the preview gallery are added to the balance. Images purchased after delivery may be invoiced separately. No other charge applies unless the client agrees to it in writing first.'
-    )
-  );
-  return blocks;
 };
 
 const cancelling = (d: ContractDetails, b: string): DocumentBlock[] => {
@@ -141,17 +200,16 @@ const usage = (d: ContractDetails, b: string): DocumentBlock[] => [
   ),
   h3('Portfolio and Promotion'),
   p(
-    `${b} asks to use images from the session in its portfolio, on its website, on social media, and in promotional materials. The client agrees to this by initialing here.`
+    `${b} may use images from the session in its portfolio, on its website, on social media, and in promotional materials. The client agrees to this by signing this agreement.`
   ),
-  { type: 'initials', label: 'Client initials' },
   p(
-    'A client who does not want images used this way leaves the line blank and says so in writing before the session. If the line is blank, the images are not used this way.'
+    'A client who does not want images used this way may say so in writing before the session, and the images will not be posted publicly or used in promotion. Email is enough, and nothing changes about the session or price.'
   ),
   p(
     'Images in which someone under 19 can be recognized are not used this way unless their parent or guardian has agreed in writing.'
   ),
   p(
-    'The client may ask later for a posted image to be taken down. The privacy policy at evrydayarchive.co/privacy explains how.'
+    'The client may ask later for a posted image to be taken down and the privacy policy at evrydayarchive.co/privacy explains how.'
   ),
   ...(d.clauses.aiRestriction
     ? [
@@ -175,11 +233,31 @@ const responsibility = (d: ContractDetails, b: string): DocumentBlock[] => [
     'The client is responsible for arriving on time, securing any necessary permissions for private locations, and communicating specific concerns, needs, or requests in advance.'
   ),
   p(
-    'The client will let others taking part know that they will be photographed and how the images may be used, and will pass on any request not to be photographed.'
+    'The client will let others taking part know that they will be photographed and how the images may be used, and will pass on any request not to be photographed or not to appear in promotion.'
   ),
   p(
     `${b} is not responsible for missed images due to late arrival, uncooperative participants, restricted access, or conditions beyond reasonable control.`
   ),
+  ...(d.clauses.participants
+    ? [
+        { ...h3('Guests and Other Participants'), initials: true } as DocumentBlock,
+        p(
+          'This section applies when the session includes guests, staff, children, or other people besides the client. The client initials beside this heading to agree to it.'
+        ),
+        p('The client will:'),
+        ul([
+          'tell people in advance that photos will be taken, or post signage where they will see it on arrival;',
+          'point out anyone who must not be photographed before the session starts; and',
+          'make sure a parent or guardian has agreed for anyone under 19 who will be photographed.'
+        ]),
+        p(
+          `On request, ${b} will provide a photo consent form for participants, or signage saying that photography is taking place at the venue. Signage does not replace a parent or guardian's consent.`
+        ),
+        p(
+          `If an image shows someone who can be recognized and who did not want to be photographed, ${b} will remove it from the gallery once told.`
+        )
+      ]
+    : []),
   ...(d.clauses.minorsEvent
     ? [
         h3('People Under 19 at the Event'),
@@ -199,7 +277,7 @@ const responsibility = (d: ContractDetails, b: string): DocumentBlock[] => [
 const liability = (d: ContractDetails, b: string): DocumentBlock[] => [
   h2('Liability'),
   p(
-    `${b} will take reasonable care during the session. It is not liable for injury, loss, or damage during the session, except where caused by its own negligence, or for events beyond its control such as weather or third-party interference.`
+    `${b} will take reasonable care during the session. It is not liable for events beyond its control, such as weather or interference by other people. It is liable for injury, loss, or damage during the session only if its own negligence caused it.`
   ),
   p(
     d.clauses.gifted
@@ -215,11 +293,12 @@ const featureSection = (d: ContractDetails, b: string): DocumentBlock[] => {
     pageBreak,
     h2('Passion Projects Feature'),
     p(
-      "This section is part of the Session Agreement and applies because the client has been chosen to be featured in Passion Projects. The session itself, its price, and the client's images are covered by the rest of the agreement and don't depend on the feature."
+      "This section is part of the Session Agreement and applies because the client has been chosen to be featured in Passion Projects. The session itself, its price, and the client's images are covered by the rest of the agreement and don't depend on the feature. The client receives their images through the usual process of preview gallery, selections, final editing, and delivery. The feature is separate, comes later, and does not hold up the images."
     ),
     {
       type: 'details',
       rows: [
+        ['Edition', blank(f.edition)],
         ['Name as it will appear', blank(f.nameAsShown)],
         ['Links to include', none(f.links)],
         ['Topics or details to leave out', none(f.leaveOut)],
@@ -234,33 +313,45 @@ const featureSection = (d: ContractDetails, b: string): DocumentBlock[] => {
       `The recording is used to write the feature. It will not be published, in whole or in part, without the client's separate written permission. It is turned into text with software running on ${b}'s own device, and is not sent to an outside transcription service.`
     ),
     p(
-      'The recording is deleted within one year of the session, or earlier if the client asks. If the client asks before the feature is written, the feature may not go ahead.'
+      'The recording is deleted within one year after the feature is published, or once it is clear the feature will not go ahead.'
     ),
     h3('The Feature'),
     p(
       'The feature is a written story about the client and their work, by Reed McIlwain in his own voice, with quotes from the interview and photos from the session. There is no charge for it, and the client is not paid for it.'
     ),
     p(
+      "The feature is a piece of creative and editorial writing. It reflects the writer's own observations and point of view, and is not a promotional piece for the client."
+    ),
+    p(
+      `The feature is part of an edition of Passion Projects. ${b} decides when each feature is written and published, the order they appear in, and how the edition is presented. Features take time to write, and no publishing date is promised.`
+    ),
+    p(
+      'The feature uses only images the client selected from the preview gallery, so the client should make their selections with that in mind.'
+    ),
+    p(
       `It will be published on evrydayarchive.co and shared on the ${b} Instagram account. Quotes and photos from it may also be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. It will not be used in paid advertising without the client's separate written permission.`
     ),
     p(
-      'This permission covers the feature even if the client did not initial the Portfolio and Promotion section of the agreement.'
+      `The feature may also be included in printed or collected versions of Passion Projects, such as a zine, book, or exhibition, including ones that are sold. The client's approval covers these too, and the client is not paid for them. ${b} may shorten the feature or change its layout to fit, but will not change the meaning of the client's words without their approval.`
+    ),
+    p(
+      'This permission covers the feature even if the client opted out under Portfolio and Promotion. Once published, the feature follows the terms below instead of the take-down terms in that section.'
     ),
     h3('Review Before Publishing'),
     ol([
       `${b} sends the client a private preview of the text and photos.`,
       'The client has 7 days to reply, and may ask for more time.',
-      "Factual errors will be corrected. Quotes that misstate what the client meant will be fixed or removed, and any photo the client isn't comfortable with will be left out.",
-      `Other changes are welcome as suggestions. ${b} has the final say on style and wording.`,
-      'Nothing is published until the client approves the preview in writing. Email is enough. No reply is not approval.'
+      `Factual errors will be corrected. If the client feels they have been misquoted or mischaracterized, ${b} will work with them on light edits.`,
+      `Beyond that, the story, its tone, and its point of view belong to the writer, and ${b} has the final say on them.`,
+      'The client then approves the feature or declines it. Nothing is published until they approve it in writing. Email is enough. No reply is not approval.'
     ]),
     p('Instagram posts will use only photos and quotes from the approved feature.'),
-    h3('Changing Your Mind'),
+    h3('Before and After Approval'),
     p(
-      'Before publishing, the client may withdraw from the feature at any time, for any reason. The session, images, and price stay the same.'
+      'Before approving the feature, the client may withdraw from the feature at any time, for any reason. The session, images, and price stay the same.'
     ),
     p(
-      `After publishing, ${b} will correct factual errors the client points out, and will take down photos of the client if the client asks. Requests to change or remove the story itself are considered case by case. Copies that other people have saved, shared, or indexed can't be recalled.`
+      `Once approved, the feature is a lasting part of ${b}'s work. Its text and photos may stay published, online and in print, for as long as ${b} chooses, and the client agrees not to withdraw that permission. ${b} will still correct factual errors the client points out, and will take down social media posts about the feature that show the client if they ask. If there is a serious reason to change or remove part of the feature, such as someone's safety, ${b} will consider it in good faith and make the final decision. Printed copies, and copies that other people have saved, shared, or indexed, can't be recalled.`
     ),
     p("Nothing here limits the client's rights under British Columbia's privacy law."),
     p(
@@ -312,6 +403,7 @@ export const buildContractDocument = (
       ),
       ...sessionDetails(d),
       ...deliverables(d, b),
+      ...galleries(d, b),
       ...payment(d),
       ...cancelling(d, b),
       ...usage(d, b),
@@ -331,9 +423,6 @@ export const buildContractDocument = (
       p(
         'By signing below, both parties confirm their understanding of and agreement with the details outlined in this agreement. The client confirms they had the chance to read it in full before signing. A signed copy will be emailed to the client.'
       ),
-      p(
-        'The person signing must be 19 or older. For a session with someone younger, a parent or guardian signs as the client.'
-      ),
       ...(featured
         ? [
             p('For the Passion Projects feature, the client initials each line to agree.'),
@@ -344,7 +433,7 @@ export const buildContractDocument = (
             {
               type: 'initials' as const,
               label:
-                'I agree to my name, words, and photos being published as described, after I approve the preview'
+                'I agree to my name, words, and photos being published as described, after I approve the preview, and staying published long term, online and in print'
             }
           ]
         : []),
@@ -369,46 +458,145 @@ export const buildFeatureReleaseDocument = (
     title: 'Passion Projects Release',
     blocks: [
       p(
-        `I agree to be photographed, recorded as audio, and named in a Passion Projects feature about ${blank(d.feature.nameAsShown || d.clientName)}. The feature will be published on evrydayarchive.co and shared on Instagram, and may be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. The recording itself won't be published.`
+        `I agree to be photographed, recorded as audio, and named in a Passion Projects feature about ${blank(d.feature.nameAsShown || d.clientName)}. The feature will be published on evrydayarchive.co and shared on Instagram, may be included in printed or collected versions of Passion Projects, including ones that are sold, and may be used to introduce Passion Projects on that website and the social media accounts of ${b} and Reed McIlwain. The recording itself won't be published.`
       ),
       p(
-        `I can ask to see the parts about me before they're published. After that, I can ask for photos of me to be taken down at any time by emailing ${business.email}. I am 19 or older.`
+        `I can ask to see the parts about me before they're published. After that, the feature may stay published long term. I can ask for factual errors about me to be corrected, or for social media posts that show me to be taken down, by emailing ${business.email}. I am 19 or older.`
       ),
       { type: 'signatures', parties: [{ party: 'Person featured', name: '' }] }
     ]
   };
 };
 
-/** Printed by the organizer, one page per child. */
-export const buildParentConsentDocument = (
-  d: ContractDetails,
+/** Where a consent form or sign gets its details. A blank one prints as a line to fill in. */
+export type EventDetails = {
+  name: string;
+  date: string;
+  location: string;
+  organizer: string;
+  photoPurpose: string;
+};
+
+export const BLANK_EVENT: EventDetails = {
+  name: '',
+  date: '',
+  location: '',
+  organizer: '',
+  photoPurpose: ''
+};
+
+/** The event as the forms describe it, falling back to what the contract already says. */
+export const eventDetailsFrom = (d: ContractDetails): EventDetails => ({
+  name: d.event.name,
+  date: d.sessionDate ? formatDateOnly(d.sessionDate) : '',
+  location: d.location,
+  organizer: d.event.organizer || d.clientBusinessName || d.clientName,
+  photoPurpose: d.event.photoPurpose || d.purpose
+});
+
+const eventRows = (e: EventDetails): [string, string][] => [
+  ['Event', e.name],
+  ['Date', e.date],
+  ['Location', e.location],
+  ['Organizer', e.organizer],
+  ['Photos are for', e.photoPurpose]
+];
+
+/** These forms are signed on paper, so the lines can follow the text. */
+const signHere = (who: string): DocumentBlock => ({
+  type: 'details',
+  rows: [
+    [who, ''],
+    ['Signature', ''],
+    ['Date', '']
+  ],
+  toSign: true
+});
+
+/** For adult guests and staff, one page each. */
+export const buildGuestConsentDocument = (
+  e: EventDetails,
   business: BusinessProfile
 ): DocumentModel => {
   const b = business.businessName;
-  const organizer = blank(d.event.organizer);
   return {
     title: 'Photo Consent',
     blocks: [
       p(
-        `${blank(d.event.name)} is working with ${b} (${business.legalName}) as its photographer on ${d.sessionDate ? formatDateOnly(d.sessionDate) : blank('')} at ${blank(d.location)}. Photos will be shared with ${organizer}.`
+        `${b} (${business.legalName}) is photographing this event and will share the photos with the organizer.`
       ),
-      { type: 'details', rows: [["Child's name", '']] },
+      { type: 'details', rows: eventRows(e) },
       h3('1. Photos at the event'),
       {
         type: 'checkbox',
-        text: `Yes, my child may be photographed, and ${organizer} may use the photos for ${blank(d.event.photoPurpose)}.`
+        text: 'Yes, I may be photographed, and the organizer may use the photos as described above.'
       },
-      { type: 'checkbox', text: "No, please don't photograph my child." },
+      {
+        type: 'checkbox',
+        text: "No, please don't photograph me. I'll tell the photographer or organizer when I arrive."
+      },
+      h3(`2. Use by ${b}`),
+      {
+        type: 'checkbox',
+        text: `Yes, ${b} may also use photos of me in its portfolio and promotion, including its website and social media.`
+      },
+      { type: 'checkbox', text: 'No, please keep photos of me to the organizer only.' },
+      p(
+        `I am 19 or older. I can change my mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
+      ),
+      signHere('Your name')
+    ]
+  };
+};
+
+/** Signed by a parent or guardian, one page per child. */
+export const buildParentConsentDocument = (
+  e: EventDetails,
+  business: BusinessProfile
+): DocumentModel => {
+  const b = business.businessName;
+  return {
+    title: 'Photo Consent (Under 19)',
+    blocks: [
+      p(
+        `${b} (${business.legalName}) is photographing this event and will share the photos with the organizer. A parent or guardian fills in this form for anyone under 19.`
+      ),
+      { type: 'details', rows: [...eventRows(e), ["Child's name", '']] },
+      h3('1. Photos at the event'),
+      {
+        type: 'checkbox',
+        text: 'Yes, my child may be photographed, and the organizer may use the photos as described above.'
+      },
+      {
+        type: 'checkbox',
+        text: "No, please don't photograph my child. I'll tell the organizer how to recognize them."
+      },
       h3(`2. Use by ${b}`),
       {
         type: 'checkbox',
         text: `Yes, ${b} may also use photos of my child in its portfolio and promotion, including its website and social media.`
       },
-      { type: 'checkbox', text: `No, please keep the photos to ${organizer} only.` },
+      { type: 'checkbox', text: 'No, please keep photos of my child to the organizer only.' },
       p(
-        `Your child's name and personal information will never be posted with a photo. You can change your mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
+        `I am this child's parent or guardian and can agree to this for them. Their name will never be posted with a photo. I can change my mind at any time and ask for a posted photo to be taken down by emailing ${business.email}. The privacy policy is at evrydayarchive.co/privacy.`
       ),
-      { type: 'signatures', parties: [{ party: 'Parent or guardian', name: '' }] }
+      signHere('Parent or guardian')
+    ]
+  };
+};
+
+export type VenueSign = { heading: string; intro: string; notes: string[] };
+
+/** To post where people arrive. It gives notice; it doesn't replace a signed form. */
+export const buildVenueSign = (e: EventDetails, business: BusinessProfile): VenueSign => {
+  const b = business.businessName;
+  return {
+    heading: "We're taking photos today",
+    intro: `${b} is photographing ${e.name || 'this event'}${e.organizer ? ` for ${e.organizer}` : ''}. Photos may be shared online by the organizer and ${b}.`,
+    notes: [
+      "If you'd rather not be in them, just let the photographer or a host know.",
+      "If you're here with someone under 19, please ask a host for a consent form.",
+      `If you see a photo of yourself later and would like it taken down, email ${business.email}.`
     ]
   };
 };

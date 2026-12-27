@@ -35,14 +35,28 @@ Single-password session auth. Login at `/login`, logout via the sidebar. Session
 
 ## Features
 
-| Section            | Route        | Status                                                                              |
-| ------------------ | ------------ | ----------------------------------------------------------------------------------- |
-| Galleries          | `/galleries` | Live — full CRUD, Cloudinary image upload, cover image selection, publish/unpublish |
-| Packages           | `/packages`  | Live — CRUD with per-package modifiers                                              |
-| Reviews            | `/reviews`   | Live — CRUD, linked to galleries, displayed on public site                          |
-| Availability slots | —            | Not built — needed before `/book` can show available dates                          |
-| Booking requests   | —            | Not built — needed to view and respond to incoming booking requests                 |
-| Inquiries          | —            | Not built — needed to view and respond to inquiry form submissions                  |
+| Section            | Route        | Status                                                                                     |
+| ------------------ | ------------ | ------------------------------------------------------------------------------------------ |
+| Galleries          | `/galleries` | Live — full CRUD, Cloudinary image upload, cover image selection, publish/unpublish        |
+| Packages           | `/packages`  | Live — CRUD with per-package modifiers                                                     |
+| Reviews            | `/reviews`   | Live — CRUD, linked to galleries, displayed on public site                                 |
+| Contracts          | `/contracts` | Live — session agreements: prefill from a booking, autosaving draft, PDF, sent/signed/void |
+| Invoices           | `/invoices`  | Live — drafts, numbering on issue, payments, void, duplicate, CSV export by year           |
+| Settings           | `/settings`  | Live — business details for documents, last invoice number used per year                   |
+| Availability slots | —            | Not built — needed before `/book` can show available dates                                 |
+| Booking requests   | —            | Not built — needed to view and respond to incoming booking requests                        |
+| Inquiries          | —            | Not built — needed to view and respond to inquiry form submissions                         |
+
+### Contracts
+
+Fill in **Settings → Business details** first: a contract can't be marked sent without them. They live in the database only, never in this repo.
+
+- A draft saves itself. Each save says which version it's based on, so an old tab can't overwrite newer work.
+- Marking a contract sent stores the finished text. From then on it can't be edited; void it and duplicate it to make changes.
+- Only drafts with no invoices can be deleted.
+- `app/lib/contract-from-booking.ts` decides what a booking fills in. Anything it can't be sure of, such as an unclear image count, is left blank.
+
+Rules and routes: `requirements/contract-invoice-builder-spec.md`. Wording: `packages/core/src/documents/contract-wording.ts`.
 
 ---
 

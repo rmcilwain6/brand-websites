@@ -1,9 +1,12 @@
 import {
   buildModifierLineItems,
   campaignLabel,
+  formatCents,
+  formatDateOnly,
   formatVoucherDiscount,
   heardFromLabel,
   normalizeVoucherCode,
+  todayInBC,
   toVoucherDiscount,
   type CampaignAnswers
 } from '@repo/core';
@@ -15,6 +18,8 @@ import { formatTimestamp } from '../../../emails/components/format';
 import { VOUCHER_VERDICT } from '../../../emails/components/voucher-verdict';
 import { checkEnteredVoucher, sameName } from '../../lib/booking-email-data';
 import { requireAdminPage } from '../../lib/require-admin-page';
+import { ContractStatusBadge } from '../../contracts/components/contract-display';
+import CreateContractButton from '../../contracts/components/CreateContractButton';
 
 import ApplicantStatusControl from './ApplicantStatusControl';
 import BookingActions from './BookingActions';
@@ -69,7 +74,11 @@ const BookingDetailPage = async ({ params }: { params: { id: string } }) => {
       package: { include: { modifiers: { orderBy: { sortOrder: 'asc' } } } },
       timeSlot: true,
       referralVoucher: true,
-      redeemedVouchers: { orderBy: { redeemedAt: 'desc' } }
+      redeemedVouchers: { orderBy: { redeemedAt: 'desc' } },
+      contracts: {
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, status: true, totalCents: true, createdAt: true }
+      }
     }
   });
 
@@ -390,6 +399,39 @@ const BookingDetailPage = async ({ params }: { params: { id: string } }) => {
           </ul>
         </section>
       )}
+
+      {/* Contracts */}
+      <section>
+        <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Contracts
+        </h2>
+        <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white px-4 py-4">
+          {booking.contracts.length > 0 && (
+            <ul className="flex flex-col gap-2 text-sm">
+              {booking.contracts.map((contract) => (
+                <li key={contract.id} className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={`/contracts/${contract.id}`}
+                    className="font-medium text-indigo-600 hover:text-indigo-500"
+                  >
+                    {formatCents(contract.totalCents)} contract
+                  </Link>
+                  <ContractStatusBadge status={contract.status} />
+                  <span className="text-slate-500">
+                    Created {formatDateOnly(todayInBC(contract.createdAt))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <CreateContractButton source={{ bookingId: booking.id }} label="Create contract" />
+            <p className="text-xs text-slate-500">
+              Starts a draft filled in from this booking. Nothing is sent.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Email status */}
       <section>

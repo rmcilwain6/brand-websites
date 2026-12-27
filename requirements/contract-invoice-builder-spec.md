@@ -9,7 +9,7 @@ emails invoices by hand. Nothing here sends anything to a client.
   gifted. **Weddings are out** until they have their own package and contract.
 - Clauses are fixed text that switches on or off, plus a Special Terms box. No free editing of
   clauses.
-- Portfolio use is agreed by initialing a line. Blank means no.
+- Signing allows portfolio use. The client can opt out in writing before the session.
 - Passion Projects features are for people 19 and older.
 - Events with people under 19 add a clause and a printable parent consent form.
 - Invoices come in two parts: deposit, then balance with extra images.
@@ -28,7 +28,7 @@ emails invoices by hand. Nothing here sends anything to a client.
 | `invoice.ts`          | Lines, totals, numbering, deposit and balance lines, `invoiceProblems`   |
 | `model.ts`            | `DocumentModel`: a finished document as data, which the PDF code draws   |
 
-The contract wording is a draft until Reed approves it. Don't reword it while building.
+Reed approved the contract wording on December 25, 2026. Check with him before changing it.
 
 ## Rules
 
