@@ -15,7 +15,9 @@ const nextConfig = {
     outputFileTracingIncludes: {
       '/api/**/pdf': [
         './public/voucher-image/plus-jakarta-sans-*.woff',
-        './app/lib/documents/fonts/*.woff'
+        './app/lib/documents/fonts/*.woff',
+        // PDFKit's built-in fonts, such as Helvetica. It loads them in a way the build can't see.
+        '../../node_modules/.pnpm/pdfkit@*/node_modules/pdfkit/js/standard-fonts/**/*.cjs'
       ]
     }
   },
