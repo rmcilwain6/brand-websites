@@ -16,7 +16,9 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${BASE_URL}/process`, priority: 0.6, changeFrequency: 'monthly' },
   { url: `${BASE_URL}/faq`, priority: 0.6, changeFrequency: 'monthly' },
   { url: `${BASE_URL}/contact`, priority: 0.6, changeFrequency: 'monthly' },
-  { url: `${BASE_URL}/about`, priority: 0.5, changeFrequency: 'monthly' }
+  { url: `${BASE_URL}/about`, priority: 0.5, changeFrequency: 'monthly' },
+  { url: `${BASE_URL}/privacy`, priority: 0.2, changeFrequency: 'yearly' },
+  { url: `${BASE_URL}/terms`, priority: 0.2, changeFrequency: 'yearly' }
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

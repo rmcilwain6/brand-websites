@@ -12,6 +12,7 @@ import { DateTimeFields } from './booking-fields/date-time-fields';
 import { LocationFields, type LocationSelectValue } from './booking-fields/location-fields';
 import { NotesField } from './booking-fields/notes-field';
 import { ReferralFields, type ReferralValues } from './booking-fields/referral-fields';
+import { FormLegalNote } from '../components/form-legal-note';
 import { BookingStep, stepHeadingId, type StepStatus } from './booking-step';
 import { CampaignConfirmation } from './campaign-confirmation';
 import { ConfirmationPanel } from './confirmation-panel';
@@ -589,6 +590,7 @@ export const BookingForm = ({
                 No commitment. I&apos;ll be in touch soon.
               </p>
             </div>
+            <FormLegalNote />
           </BookingStep>
 
           {/* Honeypot — off-screen and skipped by keyboard and screen readers. */}
